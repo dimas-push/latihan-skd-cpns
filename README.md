@@ -9,4 +9,6 @@ Website latihan Seleksi Kompetensi Dasar (SKD) CPNS dengan tampilan menyerupai l
 
 Situs: https://dimas-push.github.io/latihan-skd-cpns/
 
+Statistik pengunjung (GoatCounter, tanpa cookie): https://latihanskd.goatcounter.com
+
 Website ini latihan mandiri dan tidak berafiliasi dengan BKN. Soal disusun untuk latihan, bukan soal resmi.
