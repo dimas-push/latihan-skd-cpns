@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src https://fonts.googleapis.com; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan SKD CPNS</title>
+<meta name="description" content="Latihan SKD CPNS gratis dengan layar mirip CAT: TWK, TIU, TKP, timer 100 menit, nilai passing grade, pembahasan, dan ulasan per topik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: lugas, resmi, menenangkan seperti ruang ujian yang tertata
+   IDEA: layar CAT BKN, lengkap dengan grid nomor soal, timer, tanda ragu-ragu
+   PICTURE: grid 110 kotak soal berwarna per subtes, menjadi peta format ujian
+   COLOUR and TYPE: merah putih sebagai bidang utama, arang sebagai teks, kuning ragu-ragu; Archivo lebar + Source Sans 3
+   LAYOUT: pita merah penuh, mode latihan, tabel passing grade, riwayat; ujian dua kolom dengan panel nomor */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141112);--bg2:light-dark(#f4f2f1,#1f1b1c);--ink:light-dark(#211c1d,#f1ecec);--mut:light-dark(#655d5e,#aaa1a2);
+--red:light-dark(#b8102a,#a3172d);--red2:light-dark(#8e0b1f,#7d0f22);--redt:light-dark(#b8102a,#ff8597);--okt:light-dark(#17663d,#5fd49a);--onred:#fff;--line:light-dark(#e2dddc,#353031);
+--twk:light-dark(#b8102a,#e04a60);--tiu:light-dark(#2d6a5f,#5fb3a2);--tkp:light-dark(#3a3a8c,#8f8fe6);--ragu:#f0bb1e;--ok:light-dark(#1f7a4d,#4cc58a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Archivo,sans-serif;font-stretch:112%;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer;border-radius:8px;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ragu);outline-offset:2px}
+.btn{background:var(--red);color:var(--onred);border:0;padding:10px 20px;font-weight:700}
+.btn:hover{background:var(--red2)}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);padding:10px 18px;font-weight:600}
+.ghost:hover{border-color:var(--ink)}
+.hide{display:none!important}
+/* beranda */
+.hero{background:var(--red);color:var(--onred)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,52px);font-weight:800}
+.hero p{max-width:34em;opacity:.92;margin:16px 0 24px}
+.hero .btn{background:#fff;color:#8e0b1f;font-size:18px;padding:12px 26px}
+.map{background:rgba(0,0,0,.18);border-radius:14px;padding:18px}
+.cells{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px}
+.cells i{aspect-ratio:1;border-radius:3px;background:#fff;animation:pop .5s both}
+.cells i.b{background:#ffd9de}.cells i.c{background:#ff9aa8}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:15px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cells i{animation:none}}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.mode{border:1.5px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.mode h3{font-size:22px}.mode .meta{color:var(--mut);font-size:15px}
+.mode p{margin:0;flex:1}.mode button{margin-top:8px;align-self:start}
+.mode.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}.mode.main .meta{color:inherit;opacity:.75}
+.sec-title{font-size:clamp(26px,3vw,34px)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:700;color:var(--mut);font-size:15px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{color:var(--mut);font-size:14px;margin-top:12px}
+.alt{background:var(--bg2)}
+.scroll{overflow-x:auto;max-width:100%}
+/* ujian: tampilan CAT */
+.cat{--cb:#0b3d91;--cb2:#082e6d;--cbg:#eef1f6;--cl:#c9d1de;--ck:#1d2433;--cm:#5a6478;--cg:#1e9e4a;--cr:#d93636;color-scheme:light;background:var(--cbg);color:var(--ck);min-height:100vh}
+.cat-h{background:var(--cb);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(3vw,14px);border-bottom:4px solid #f2c230}
+.cat-brand{display:flex;align-items:center;gap:12px}.cat-brand b{font:800 24px Archivo,sans-serif;background:#fff;color:var(--cb);padding:4px 10px;border-radius:5px}.cat-brand span{font-weight:700;line-height:1.2}.cat-brand small{font-weight:400;opacity:.85}
+.cat-quit{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);padding:6px 14px;min-height:40px;border-radius:4px}
+.cat-body{display:grid;grid-template-columns:250px minmax(0,1fr) 290px;gap:16px;padding:16px max(3vw,14px);max-width:1400px;margin:0 auto;align-items:start}
+.cat-info,.cat-q,.cat-nav{background:#fff;border:1px solid var(--cl);border-radius:6px}
+.cat-info{padding:14px}.cat-info table{font-size:15px}.cat-info td{padding:6px 4px;border-bottom:1px solid #e6eaf0}.cat-info td:first-child{color:var(--cm);white-space:nowrap}.cat-info td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.cat-time{margin:14px 0;background:var(--cb);color:#fff;border-radius:6px;padding:10px;text-align:center}.cat-time span{display:block;font-size:14px;opacity:.85}.cat-time b{font:700 32px Archivo,sans-serif;font-variant-numeric:tabular-nums}.cat-time.low{background:var(--cr)}
+.cat-btn{border:0;font-weight:700;padding:10px 20px;color:#fff;border-radius:4px}
+.fin{width:100%;background:var(--cg)}.fin:disabled{background:#aab3c2;cursor:not-allowed}
+.cat-hint{font-size:13px;color:var(--cm);margin:8px 0 0}
+.cat-q{padding:20px 24px}.cat-sub{display:inline-block;background:#e3ebf8;color:var(--cb);font-weight:700;font-size:14px;padding:3px 10px;border-radius:3px}
+.cat-no{font:700 20px Archivo,sans-serif;margin:12px 0 0;padding-bottom:10px;border-bottom:2px solid var(--cl)}
+.cat .qtext{font-size:18px;margin:16px 0 18px}
+.cat-opts{display:grid;gap:8px}
+.cat-o{display:flex;gap:10px;align-items:flex-start;text-align:left;background:#fff;color:var(--ck);border:1px solid var(--cl);border-radius:4px;padding:10px 12px;font-size:17px}
+.cat-o i{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #7a8499;margin-top:3px}
+.cat-o:hover{border-color:var(--cb)}.cat-o.on{background:#e9f0fb;border-color:var(--cb)}.cat-o.on i{border-color:var(--cb);background:var(--cb);box-shadow:inset 0 0 0 3px #fff}
+.cat-o svg{width:76px;height:76px;flex:none}
+.cat-act{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;padding-top:16px;border-top:1px solid var(--cl)}
+.save{background:var(--cb)}.save:hover{background:var(--cb2)}.skip{background:#6b7486}
+.cat-nav{padding:12px}.cat-navh{font-weight:700;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:15px}
+.lg{font-weight:400;font-size:13px;display:flex;gap:6px;align-items:center}.lg i{width:12px;height:12px;border-radius:2px}.lg .g{background:var(--cg)}.lg .r{background:var(--cr);margin-left:6px}
+.cat-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-height:70vh;overflow:auto;padding:3px}
+.cat-grid button{min-height:34px;padding:0;border:0;border-radius:3px;color:#fff;font-weight:700;font-size:13px}
+.cat-grid .g{background:var(--cg)}.cat-grid .r{background:var(--cr)}.cat-grid .c{outline:3px solid var(--ck);outline-offset:1px}
+.cat-f{text-align:center;font-size:13px;color:var(--cm);padding:0 16px 20px}
+.nm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;font-weight:600}.nm input{font:inherit;font-size:16px;padding:8px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px;width:min(320px,100%)}
+@media(max-width:1100px){.cat-body{grid-template-columns:minmax(0,1fr) 260px}.cat-info{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:4px 16px;align-items:center}.cat-info table{grid-row:span 3}.cat-time{margin:0}}
+@media(max-width:700px){.cat-body{grid-template-columns:minmax(0,1fr);padding:10px}.cat-info{grid-template-columns:minmax(0,1fr)}.cat-info table{grid-row:auto}.cat-grid{grid-template-columns:repeat(8,minmax(0,1fr));max-height:none}.cat-q{padding:16px}.cat-brand small{display:none}.cat-time{position:fixed;right:10px;bottom:10px;margin:0;padding:6px 14px;z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.3)}.cat-time b{font-size:22px}.cat-f{padding-bottom:72px}}
+/* hasil */
+.res{background:var(--ink);color:var(--bg)}
+.res .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:36px;align-items:center}
+.big{font-family:Archivo;font-weight:800;font-size:clamp(64px,10vw,104px);line-height:1;font-variant-numeric:tabular-nums}
+.verdict{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:6px;font-weight:700}
+.pass{background:var(--ok);color:#fff}.fail{background:var(--red);color:#fff}
+.bars{display:grid;gap:18px}
+.bar .lab{display:flex;justify-content:space-between;gap:10px;font-weight:600}
+.bar .lab span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.track{position:relative;height:16px;border-radius:8px;background:color-mix(in srgb,var(--bg) 18%,transparent);margin-top:6px}
+.fill{height:100%;border-radius:8px;transition:width .8s}
+.pg{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--bg)}
+.bar small{opacity:.75;font-size:14px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.filters button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rv{border-bottom:1px solid var(--line);padding:18px 0}
+.rv .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700}
+.rv ul{list-style:none;padding:0;margin:10px 0;display:grid;gap:4px}
+.rv li{padding:6px 10px;border-radius:6px;display:flex;flex-wrap:wrap;gap:6px 10px}
+.rv li .s{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.rv li.k{background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.rv li.x{background:color-mix(in srgb,var(--red) 14%,transparent)}
+.rv .ex{color:var(--mut);font-size:16px}
+.pill{font-size:13px;padding:2px 8px;border-radius:20px;color:#fff}
+/* dialog */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px;z-index:20}
+.dlg>div{background:var(--bg);color:var(--ink);border-radius:14px;padding:24px;max-width:440px;width:100%}
+.dlg h3{font-size:24px;margin-bottom:8px}.dlg .nav{justify-content:flex-end}
+@media(max-width:900px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}.exam{grid-template-columns:minmax(0,1fr)}.panel{position:static}.grid{grid-template-columns:repeat(10,minmax(0,1fr))}}
+@media(max-width:600px){.hero .wrap,.two,.res .wrap{grid-template-columns:minmax(0,1fr)}.modes{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(6,minmax(0,1fr))}.timer{font-size:22px}.qtext{font-size:18px}}
+/* aksesibilitas: teks besar, kontras, petunjuk tanpa bergantung warna */
+body{font-size:18px;line-height:1.6}
+button{min-height:48px}
+.btn,.ghost{font-size:18px;padding:12px 22px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b3d91;outline-offset:2px;box-shadow:0 0 0 6px #fff}
+.note,.mode .meta{font-size:16px}.pill{font-size:14px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:6px max(5vw,16px);background:#8e0b1f;color:#fff;font-weight:700}
+.zm{display:inline-flex;gap:6px;align-items:center;font-size:16px;font-weight:600}
+.zm button{min-height:40px;min-width:44px;padding:0 10px;border:1.5px solid currentColor;background:transparent;color:inherit;border-radius:6px;font-weight:700;line-height:1}
+.zm button[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
+.steps{margin:14px 0 0;padding-left:1.4em;max-width:62ch}.steps li{margin:6px 0}
+.cat .qtext{font-size:20px;line-height:1.65}
+.cat-o{font-size:19px;padding:14px 16px;border-width:2px;gap:12px}.cat-o i{width:22px;height:22px;margin-top:4px}
+.cat-btn{font-size:18px;padding:14px 26px;min-height:52px}
+.fin:disabled{background:#e6e9ef;color:#3f4757;border:2px dashed #8a93a3}
+.cat-hint,.cat-f{font-size:15px}.cat-info table{font-size:16px}
+.cat-time.low{background:#b42318}
+.cat-grid button{min-height:42px;font-size:15px;position:relative}
+.cat-grid .g{background:#17803d;color:#fff}.cat-grid .g::after{content:"✓";position:absolute;top:0;right:3px;font-size:11px}
+.cat-grid .r{background:#fff;color:#b42318;border:2px solid #b42318}
+.cat-grid .c{outline:3px solid #0b3d91;outline-offset:2px}
+.lg i{width:15px;height:15px;border-radius:3px}.lg .g{background:#17803d}.lg .r{background:#fff;border:2px solid #b42318}
+.rv li{border-left:4px solid transparent}.rv li.k{border-left-color:var(--ok)}.rv li.x{border-left:4px dashed var(--red)}
+.tg{margin-left:auto;font-size:15px;font-weight:700;color:var(--okt);white-space:nowrap}
+@media(max-width:700px){.cat-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.cat-grid button{min-height:46px}.cat-o{font-size:18px}.cat-btn{flex:1 1 100%}}
+@media(max-width:700px){.cat-h{flex-wrap:wrap}.cat-brand span{font-size:15px}.zm span{display:none}.cat-q{order:1}.cat-info{order:2}.cat-nav{order:3}}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:20px;align-items:start}
+.uc{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:20px}.uc h3{font-size:22px}.uc h4{font:700 17px Archivo,sans-serif;margin:18px 0 8px}
+.uc p{margin:6px 0}.uh{font-weight:700}.okk{color:var(--okt)}.bad{color:var(--redt)}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;margin:10px 0}.tpv{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.mt{grid-column:1/-1;height:10px;border-radius:5px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}.mt i{display:block;height:100%;background:var(--ink)}
+.uc ul{padding-left:1.2em;margin:0}.uc li{margin:8px 0}
+@media(max-width:600px){.two table{font-size:15px}.two th,.two td{padding:8px 4px}.two td.n{white-space:normal}}
+@media(prefers-contrast:more){:root{--mut:light-dark(#2f2a2b,#e4dede);--line:light-dark(#7d7576,#9a9293)}.cat{--cl:#6b7486;--cm:#2f3644}}
+</style>
+</head>
+<body>
+
+<main id="home">
+  <div class="topbar"><span>Latihan SKD CPNS</span><div class="zm" role="group" aria-label="Ukuran teks"><span>Ukuran teks</span><button data-z="1" aria-label="Teks normal">A</button><button data-z="1.15" aria-label="Teks besar" style="font-size:19px">A</button><button data-z="1.3" aria-label="Teks sangat besar" style="font-size:23px">A</button></div></div>
+  <section class="hero band"><div class="wrap">
+    <div>
+      <h1>Latihan SKD CPNS dengan layar ala CAT</h1>
+      <p>Soal TWK, TIU, dan TKP dikerjakan di layar yang mirip CAT, lengkap dengan sisa waktu dan kotak nomor merah hijau. Begitu selesai, nilai Anda langsung disandingkan dengan passing grade dan setiap soal ada pembahasannya.</p>
+      <button class="btn" data-mode="sim">Coba simulasi sekarang</button>
+    </div>
+    <div class="map" aria-label="Komposisi 110 soal SKD">
+      <div class="cells" id="cells"></div>
+      <div class="legend"><span style="--c:#fff">TWK 30 soal</span><span style="--c:#ffd9de">TIU 35 soal</span><span style="--c:#ff9aa8">TKP 45 soal</span><span style="--c:transparent">100 menit</span></div>
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2 class="sec-title">Mau latihan yang mana?</h2>
+    <p class="note">Soalnya tidak akan sama setiap kali mulai. Sebagian soal TWK dan TIU dibuat acak, urutan soal dan jawaban diacak, dan soal yang belum pernah Anda temui keluar lebih dulu.</p>
+    <ol class="steps"><li>Pilih salah satu jawaban. Lingkaran di depannya akan terisi.</li><li>Tekan <b>Simpan dan Lanjutkan</b>. Jawaban baru tercatat setelah tombol ini ditekan.</li><li>Kotak nomor soal yang sudah dijawab menjadi hijau bertanda centang. Kotak putih bergaris merah berarti belum dijawab.</li></ol>
+    <label class="nm">Nama peserta <input id="nama" maxlength="40" placeholder="Peserta Latihan" autocomplete="name"></label>
+    <div class="modes">
+      <div class="mode main"><h3>Simulasi SKD</h3><div class="meta">110 soal · 100 menit</div><p>Sama dengan ujian aslinya: 30 TWK, 35 TIU, lalu 45 TKP.</p><button class="btn" data-mode="sim">Mulai</button></div>
+      <div class="mode"><h3>TWK</h3><div class="meta">15 soal · 15 menit</div><p>Kasus seputar nasionalisme, integritas, bela negara, dan pilar negara, ditambah soal bahasa Indonesia.</p><button class="ghost" data-mode="TWK">Latihan TWK</button></div>
+      <div class="mode"><h3>TIU</h3><div class="meta">15 soal · 20 menit</div><p>Ada soal kata, hitungan, perbandingan P dan Q, sampai soal gambar. Angka dan gambarnya berganti di tiap sesi.</p><button class="ghost" data-mode="TIU">Latihan TIU</button></div>
+      <div class="mode"><h3>TKP</h3><div class="meta">15 soal · 15 menit</div><p>Pilihan jawabannya sengaja dibuat mirip satu sama lain. Materinya meliputi pelayanan publik, jejaring kerja, sosial budaya, TIK, profesionalisme, dan antiradikalisme.</p><button class="ghost" data-mode="TKP">Latihan TKP</button></div>
+    </div>
+  </div></section>
+
+  <section class="band alt"><div class="wrap two">
+    <div>
+      <h2 class="sec-title">Cara nilai SKD dihitung</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Tabel ketentuan nilai SKD"><table>
+        <thead><tr><th>Subtes</th><th class="n">Soal</th><th class="n">Bobot</th><th class="n">Maks.</th><th class="n">Passing grade</th></tr></thead>
+        <tbody>
+          <tr><td>TWK</td><td class="n">30</td><td class="n">benar 5, salah 0</td><td class="n">150</td><td class="n">65</td></tr>
+          <tr><td>TIU</td><td class="n">35</td><td class="n">benar 5, salah 0</td><td class="n">175</td><td class="n">80</td></tr>
+          <tr><td>TKP</td><td class="n">45</td><td class="n">1 sampai 5</td><td class="n">225</td><td class="n">166</td></tr>
+          <tr><td><b>Total</b></td><td class="n"><b>110</b></td><td></td><td class="n"><b>550</b></td><td class="n"><b>311</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Angka di atas berlaku untuk formasi umum. Formasi khusus, misalnya lulusan cumlaude, penyandang disabilitas, atau putra-putri Papua, punya ambang sendiri. Semua soal di sini dibuat untuk latihan, bukan soal resmi dari BKN.</p>
+    </div>
+    <div>
+      <h2 class="sec-title">Hasil latihan terakhir</h2>
+      <div id="hist"></div>
+    </div>
+  </div></section>
+</main>
+
+<main id="exam" class="hide cat">
+  <header class="cat-h"><div class="cat-brand"><b>CAT</b><span>Computer Assisted Test<br><small>Simulasi Seleksi Kompetensi Dasar</small></span></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="zm" role="group" aria-label="Ukuran teks"><span>Ukuran teks</span><button data-z="1" aria-label="Teks normal">A</button><button data-z="1.15" aria-label="Teks besar" style="font-size:19px">A</button><button data-z="1.3" aria-label="Teks sangat besar" style="font-size:23px">A</button></div><button class="cat-quit" id="quit">Hentikan latihan</button></div></header>
+  <div class="cat-body">
+    <aside class="cat-info">
+      <table><tbody>
+        <tr><td>Nomor Peserta</td><td id="inop"></td></tr><tr><td>Nama Peserta</td><td id="inama"></td></tr>
+        <tr><td>Batas Waktu</td><td id="ibatas"></td></tr><tr><td>Jumlah Soal</td><td id="ijml"></td></tr>
+        <tr><td>Soal Dijawab</td><td id="idj"></td></tr><tr><td>Belum Dijawab</td><td id="ibl"></td></tr>
+      </tbody></table>
+      <div class="cat-time"><span>Sisa Waktu</span><b id="timer">00:00</b></div>
+      <button class="cat-btn fin" id="finish" disabled>Selesai Ujian</button>
+      <p class="cat-hint">Baru bisa diklik kalau semua soal sudah dijawab. Kalau waktu habis, ujian otomatis selesai.</p>
+    </aside>
+    <section class="cat-q">
+      <div class="cat-sub" id="tag"></div>
+      <h1 class="cat-no" id="qno"></h1>
+      <div class="qtext" id="qtext"></div>
+      <div class="qfig" id="qfig"></div>
+      <div class="cat-opts" id="opts" role="radiogroup"></div>
+      <div class="cat-act"><button class="cat-btn save" id="next">Simpan dan Lanjutkan</button><button class="cat-btn skip" id="skip">Lewatkan</button></div>
+    </section>
+    <nav class="cat-nav" aria-label="Nomor soal"><div class="cat-navh">Nomor Soal<span class="lg"><i class="g"></i>Sudah <i class="r"></i>Belum</span></div><div class="cat-grid" id="gridwrap"></div></nav>
+  </div>
+  <footer class="cat-f">Ini latihan mandiri yang tampilannya dibuat mirip CAT, bukan aplikasi resmi BKN. Tekan A sampai E untuk memilih, Enter untuk menyimpan, dan panah kanan untuk melewati soal.</footer>
+</main>
+
+<main id="result" class="hide">
+  <section class="res band"><div class="wrap">
+    <div>
+      <h1 id="rmode" style="font:600 20px 'Source Sans 3',sans-serif;opacity:.8"></h1>
+      <div class="big" id="rtotal">0</div>
+      <div id="rmax" style="opacity:.75"></div>
+      <div class="verdict" id="rverdict"></div>
+    </div>
+    <div class="bars" id="rbars"></div>
+  </div></section>
+  <section class="band alt"><div class="wrap">
+    <h2 class="sec-title">Ulasan per tes</h2>
+    <div class="ugrid" id="ulasan"></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <div class="nav" style="margin-top:0"><button class="btn" id="again">Coba lagi</button><button class="ghost" id="tohome">Ke beranda</button></div>
+    <h2 class="sec-title" style="margin-top:32px">Pembahasan</h2>
+    <div class="filters" id="filters">
+      <button class="ghost on" data-f="all">Semua</button><button class="ghost" data-f="wrong">Salah atau kurang tepat</button><button class="ghost" data-f="empty">Kosong</button>
+    </div>
+    <div id="review"></div>
+  </div></section>
+</main>
+
+<div class="dlg hide" id="dlg"><div role="dialog" aria-modal="true" aria-labelledby="dlgt">
+  <h3 id="dlgt">Akhiri ujian?</h3><p id="dlgp"></p>
+  <div class="nav"><button class="ghost" id="dno">Kembali ke soal</button><button class="btn" id="dyes">Ya, selesai</button></div>
+</div></div>
+
+<script>
+{
+// ===== Bank soal =====
+// TWK & TIU: [soal, [opsi A-E], indeks jawaban benar, pembahasan]
+const TWK=[
+["Sebuah pemerintah daerah memangkas anggaran pendidikan demi proyek infrastruktur. Menurut Pasal 31 ayat 4 UUD 1945, negara memprioritaskan anggaran pendidikan sekurang-kurangnya ... dari APBN dan APBD.",["10%","15%","20%","25%","30%"],2,"Pasal 31 ayat 4 menetapkan minimal 20% untuk penyelenggaraan pendidikan nasional."],
+["Di kantor Anda, sejumlah pegawai membentuk kelompok berdasarkan asal daerah dan hanya mau bekerja sama dengan sesama kelompoknya. Sebagai pimpinan unit, langkah yang paling sesuai dengan semangat Bhinneka Tunggal Ika adalah...",["Membiarkannya karena berkumpul adalah hak setiap pegawai","Membubarkan kelompok tersebut dan memberi sanksi","Membentuk tim kerja lintas daerah yang solid","Memindahkan sebagian pegawai ke unit lain","Membagi pekerjaan per kelompok agar tidak terjadi gesekan antardaerah dan target unit tetap tercapai"],2,"Keberagaman dikelola dengan mempertemukan perbedaan dalam tujuan bersama, bukan dengan memisahkan atau menghukum."],
+["Atasan meminta Anda menaikkan nilai anggaran pengadaan agar ada sisa dana untuk kegiatan kantor yang tidak dianggarkan. Sikap yang mencerminkan integritas adalah...",["Menurutinya karena dana itu dipakai untuk kegiatan kantor, bukan untuk kepentingan pribadi siapa pun","Menolak karena melanggar aturan","Menurutinya asalkan ada perintah tertulis","Menaikkan sedikit saja agar tidak mencolok","Meminta rekan lain yang mengerjakannya"],1,"Penggelembungan anggaran tetap pelanggaran meski tujuannya untuk kantor. Integritas berarti konsisten pada aturan."],
+["Ancaman nonmiliter yang paling efektif dihadapi dengan meningkatkan literasi digital masyarakat adalah...",["Agresi militer negara lain","Pelanggaran wilayah udara","Penyebaran hoaks dan propaganda yang memecah belah","Spionase militer","Blokade jalur laut perdagangan oleh armada negara lain"],2,"Hoaks dan propaganda adalah ancaman nonmiliter di bidang ideologi dan sosial yang ditangkal dengan kemampuan memilah informasi."],
+["Sebuah daerah berencana membuat perda yang mewajibkan seluruh warga, termasuk pendatang, mengikuti satu ritual adat tertentu. Rencana itu paling bertentangan dengan...",["Pasal 18B ayat 2 tentang pengakuan negara atas kesatuan masyarakat hukum adat beserta hak tradisionalnya","Pasal 28E ayat 2 dan Pasal 28I ayat 2","Pasal 33 ayat 3 tentang kekayaan alam","Pasal 30 ayat 1 tentang pertahanan negara","Pasal 36 tentang bahasa negara"],1,"Pengakuan adat dalam Pasal 18B tetap dibatasi prinsip NKRI dan hak asasi. Memaksakan ritual melanggar kebebasan berkeyakinan dan larangan diskriminasi."],
+["Kalimat berikut yang sesuai kaidah bahasa Indonesia baku adalah...",["Para hadirin-hadirin dimohon berdiri.","Kepada peserta dipersilakan memasuki ruangan.","Peserta dipersilakan memasuki ruangan.","Bagi yang merasa kehilangan dompet harap menghubungi panitia.","Daripada pengalaman itu, kita belajar banyak."],2,"Pilihan lain bermasalah: pleonasme (para dan bentuk ulang), subjek tertutup kata depan kepada atau bagi, serta salah pakai daripada."],
+["Penulisan huruf kapital yang benar terdapat pada kalimat...",["Ia bekerja di dinas Pendidikan dan kebudayaan Kabupaten Karawang sejak tahun lalu.","Ia diangkat menjadi Gubernur tahun lalu.","Kami bertemu Kepala Dinas Pendidikan Kabupaten Karawang kemarin.","Ia lahir di Bandung pada bulan juni.","Rapat dimulai pukul 08.00 wib."],2,"Nama jabatan ditulis kapital bila diikuti nama instansi. Gubernur tanpa nama orang atau instansi ditulis kecil, nama bulan dan singkatan WIB ditulis kapital."],
+["Menurut Pasal 26 ayat 1 UUD 1945, yang menjadi warga negara ialah orang-orang bangsa Indonesia asli dan orang-orang bangsa lain yang...",["Lahir di wilayah Indonesia","Disahkan dengan undang-undang sebagai warga negara","Tinggal di Indonesia minimal lima tahun berturut-turut tanpa terputus","Menikah dengan warga negara Indonesia","Mendapat rekomendasi menteri"],1,"Bunyi Pasal 26 ayat 1: orang bangsa lain menjadi warga negara bila disahkan dengan undang-undang."],
+["Berikut ini termasuk nilai dasar bela negara, kecuali...",["Cinta tanah air","Sadar berbangsa dan bernegara","Setia pada Pancasila sebagai ideologi negara","Rela berkorban untuk bangsa dan negara","Wajib mengikuti pendidikan militer"],4,"Bela negara tidak identik dengan wajib militer. Nilai dasarnya meliputi cinta tanah air, sadar berbangsa, setia pada Pancasila, rela berkorban, dan kemampuan awal bela negara."],
+["Ciri sistem pemerintahan presidensial menurut UUD 1945 hasil amandemen adalah...",["Presiden bertanggung jawab kepada MPR sebagai lembaga tertinggi negara di Indonesia","Presiden dapat membubarkan DPR","Presiden dipilih langsung oleh rakyat dan tidak dapat membubarkan DPR","Menteri bertanggung jawab kepada DPR","Presiden dipilih oleh DPR"],2,"Pasal 6A mengatur pemilihan langsung, sedangkan Pasal 7C melarang presiden membekukan atau membubarkan DPR."],
+["Penggantian tujuh kata pada sila pertama Piagam Jakarta menjelang 18 Agustus 1945 menunjukkan bahwa para pendiri bangsa...",["Menolak peran agama dalam kehidupan bernegara","Mengutamakan persatuan seluruh golongan di atas kepentingan kelompok","Tunduk pada tekanan pemerintah pendudukan Jepang yang masih berkuasa saat itu","Menunda pembahasan dasar negara","Mengikuti permintaan Sekutu"],1,"Perubahan itu disepakati agar seluruh wilayah dan golongan dapat menerima dasar negara, wujud mendahulukan persatuan."],
+["Perilaku nasionalisme seorang ASN di era digital yang paling tepat adalah...",["Membagikan berita viral secepatnya agar warga tahu","Mempromosikan potensi daerah secara positif","Mengkritik pemerintah dengan bahasa kasar di media sosial agar suara rakyat lebih cepat didengar","Hanya memakai aplikasi buatan luar negeri karena lebih aman","Menghindari media sosial sama sekali"],1,"Nasionalisme digital diwujudkan dengan konten yang membangun dan informatif, bukan menyebarkan informasi tanpa verifikasi."],
+["Otonomi daerah dalam kerangka NKRI berarti...",["Daerah bebas menentukan politik luar negerinya","Daerah mengurus urusan pemerintahannya sendiri, kecuali urusan yang ditetapkan undang-undang sebagai urusan pusat","Daerah boleh memisahkan diri bila mampu mandiri","Pemerintah pusat tidak boleh campur tangan sama sekali dalam urusan daerah, termasuk dalam pengawasan dan pembinaan","Daerah boleh mencetak mata uang sendiri"],1,"Pasal 18 ayat 5 UUD 1945. Politik luar negeri, moneter, pertahanan, keamanan, yustisi, dan agama tetap urusan pusat."],
+["Seorang ASN menerima gratifikasi yang tidak dapat ditolak. Menurut UU Tipikor, gratifikasi itu wajib dilaporkan kepada KPK paling lambat ... hari kerja sejak diterima.",["7","14","30","45","60"],2,"Pasal 12C UU Tipikor menetapkan batas 30 hari kerja agar gratifikasi tidak dianggap suap."],
+["Kelompok kata yang semuanya baku adalah...",["analisa, apotik, kwitansi","analisis, apotek, kuitansi","analisis, apotik, kuitansi","analisa, apotek, kwitansi","analisis, apotek, kwitansi"],1,"Bentuk baku menurut KBBI: analisis, apotek, kuitansi."],
+["Konflik antarwarga dipicu isu SARA yang menyebar di media sosial. Langkah pemerintah daerah yang paling sesuai dengan nilai Pancasila adalah...",["Memutus akses internet di seluruh daerah dalam waktu lama","Memfasilitasi dialog tokoh agama dan adat","Menangkap semua pengguna media sosial yang terlibat diskusi","Membiarkannya sampai mereda sendiri","Berpihak pada kelompok mayoritas agar konflik cepat selesai dan situasi daerah kembali kondusif"],1,"Musyawarah dan klarifikasi informasi menyelesaikan akar masalah tanpa melanggar hak warga."],
+["Pancasila sebagai ideologi terbuka berarti...",["Nilai dasarnya boleh diganti sesuai perkembangan zaman","Nilai dasarnya tetap, penjabarannya berkembang","Pancasila dapat dipadukan dengan ideologi apa pun asalkan membawa kemajuan bagi bangsa dan negara","Setiap orang bebas menafsirkannya","Pancasila hanya berlaku bagi generasi tertentu"],1,"Keterbukaan Pancasila ada pada nilai instrumental dan praksis, bukan pada nilai dasarnya."],
+["Seorang pegawai di daerah perbatasan memilih tetap bertugas meski fasilitas sangat terbatas dan jauh dari keluarga. Sikap ini paling mencerminkan nilai...",["Rela berkorban untuk bangsa dan negara","Kemampuan awal bela negara secara psikis dan fisik","Kesadaran politik","Toleransi","Kebebasan berpendapat"],0,"Mendahulukan tugas negara di atas kenyamanan pribadi adalah wujud rela berkorban."],
+["Seorang ASN mengunggah dukungan terhadap salah satu calon kepala daerah di akun media sosial pribadinya. Tindakan itu melanggar asas...",["Profesionalitas","Netralitas","Akuntabilitas","Efisiensi","Keterbukaan"],1,"ASN wajib netral dan tidak berpihak pada kepentingan politik mana pun, termasuk di media sosial pribadi."],
+["Semangat Sumpah Pemuda paling tepat diwujudkan saat ini dengan...",["Mengutamakan bahasa daerah di forum nasional","Menjunjung bahasa Indonesia sebagai bahasa persatuan sambil melestarikan bahasa daerah","Melarang penggunaan bahasa asing","Mengganti bahasa daerah dengan bahasa Indonesia di semua kegiatan agar persatuan semakin kuat","Cukup memperingatinya setiap 28 Oktober"],1,"Sumpah Pemuda menjunjung bahasa persatuan tanpa meniadakan bahasa daerah yang dilindungi Pasal 32 ayat 2."],
+["Lembaga yang berwenang memutus pembubaran partai politik adalah...",["Mahkamah Agung","Mahkamah Konstitusi","Komisi Pemilihan Umum","DPR","Presiden"],1,"Pasal 24C ayat 1 UUD 1945 memberi wewenang itu kepada Mahkamah Konstitusi."],
+["Urutan proses pemberhentian presiden dalam masa jabatannya menurut Pasal 7B UUD 1945 adalah...",["DPR, Mahkamah Agung, lalu MPR","DPR, Mahkamah Konstitusi, lalu MPR","MPR, Mahkamah Konstitusi, lalu DPR","Mahkamah Konstitusi, DPR, lalu MPR","DPR langsung ke MPR"],1,"DPR mengajukan permintaan ke MK untuk diperiksa. Bila MK membenarkan, DPR mengusulkan ke MPR yang kemudian memutuskan."],
+["Kalimat yang paling efektif adalah...",["Agar supaya rapat lancar, semua wajib hadir.","Banyak mahasiswa-mahasiswa yang hadir.","Para mahasiswa sedang berdiskusi.","Para mahasiswa-mahasiswa sedang berdiskusi.","Sejumlah para mahasiswa hadir."],2,"Pilihan lain mengandung pemborosan kata: agar supaya, banyak dengan bentuk ulang, para dengan bentuk ulang, sejumlah para."],
+["Pegawai memakai mobil dinas untuk mudik bersama keluarga dengan alasan bensin dibayar sendiri. Penilaian yang tepat adalah...",["Melanggar karena fasilitas negara dipakai pribadi","Tidak melanggar karena biaya operasional ditanggung sendiri","Melanggar nasionalisme","Tidak melanggar bila atasan sudah mengizinkan secara lisan dan mobil dikembalikan dalam keadaan baik","Hanya melanggar bila mobil rusak"],0,"Fasilitas dinas hanya untuk kepentingan dinas, siapa pun yang menanggung bensinnya."],
+["Menurut Pasal 28J ayat 2 UUD 1945, hak asasi manusia dapat dibatasi dengan...",["Keputusan atasan","Undang-undang","Peraturan desa","Kesepakatan masyarakat setempat yang dituangkan dalam musyawarah adat dan disahkan kepala desa","Tidak dapat dibatasi dalam kondisi apa pun"],1,"Pembatasan HAM hanya sah bila ditetapkan dengan undang-undang dan bertujuan menghormati hak orang lain serta ketertiban."],
+["Kebijakan yang paling mencerminkan Wawasan Nusantara di bidang ekonomi adalah...",["Membangun konektivitas transportasi laut antarpulau untuk pemerataan harga barang","Memusatkan industri di Pulau Jawa","Mengurangi anggaran daerah terpencil agar dana pembangunan terpusat di wilayah yang lebih produktif","Membuka impor seluas-luasnya","Membatasi perdagangan antarprovinsi"],0,"Wawasan Nusantara memandang kepulauan sebagai satu kesatuan ekonomi, sehingga konektivitas dan pemerataan menjadi kuncinya."],
+["Gerakan yang berupaya mengganti Pancasila dengan ideologi lain melalui kekerasan merupakan ancaman di bidang...",["Ekonomi","Ideologi","Sosial budaya","Teknologi","Lingkungan"],1,"Upaya mengganti dasar negara menyasar ideologi bangsa."],
+["Musyawarah dalam rapat RT menemui jalan buntu sehingga diambil keputusan dengan pemungutan suara. Sikap yang sesuai sila keempat adalah...",["Menolak hasil bila pendapat sendiri kalah","Menerima dan melaksanakan keputusan dengan penuh tanggung jawab","Membentuk kelompok tandingan","Meminta pemungutan suara diulang sampai semua peserta benar-benar sepakat","Tidak hadir saat pelaksanaan keputusan"],1,"Keputusan bersama wajib diterima dan dilaksanakan dengan itikad baik, termasuk oleh pihak yang kalah suara."],
+["Kebijakan yang paling mencerminkan sila kelima Pancasila adalah...",["Subsidi tepat sasaran bagi warga kurang mampu","Tarif pajak yang sama untuk semua tingkat penghasilan","Bantuan sosial hanya untuk pegawai negeri","Pembangunan jalan tol hanya di kota besar","Penghapusan seluruh subsidi"],0,"Keadilan sosial menuntut negara berpihak pada yang lemah agar kesejahteraan merata."],
+["Deklarasi Djuanda 1957 penting bagi kedaulatan Indonesia karena...",["Menetapkan batas darat dengan Malaysia","Menjadikan laut antarpulau sebagai wilayah Indonesia sehingga darat dan laut menjadi satu kesatuan","Membentuk TNI Angkatan Laut","Memindahkan ibu kota negara","Mengakhiri sengketa dengan Belanda atas wilayah Irian Barat melalui jalur perundingan internasional"],1,"Sebelumnya laut antarpulau berstatus laut bebas. Deklarasi Djuanda menyatukan wilayah darat dan laut, kemudian diakui UNCLOS 1982."],
+["Nilai antikorupsi yang termasuk aspek inti adalah...",["Jujur, disiplin, dan tanggung jawab","Kerja keras, mandiri, dan sederhana","Adil, berani, dan peduli","Jujur, peduli, dan sederhana","Disiplin, berani, dan mandiri"],0,"Sembilan nilai antikorupsi dibagi tiga aspek: inti (jujur, disiplin, tanggung jawab), etos kerja (kerja keras, mandiri, sederhana), dan sikap (adil, berani, peduli)."],
+["Seorang pegawai hidup apa adanya, tidak memamerkan harta, dan menolak gaya hidup konsumtif. Nilai antikorupsi yang paling tampak adalah...",["Sederhana","Mandiri","Adil","Berani","Peduli"],0,"Hidup tidak berlebihan dan tidak pamer adalah wujud nilai sederhana, bagian dari aspek etos kerja."],
+["Seseorang menganggap bangsanya paling unggul dan merendahkan bangsa lain. Sikap ini disebut...",["Patriotisme","Chauvinisme","Kosmopolitanisme","Primordialisme","Etnosentrisme"],1,"Chauvinisme adalah nasionalisme sempit yang mengagungkan bangsa sendiri dan meremehkan bangsa lain. Etnosentrisme menilai budaya lain dengan ukuran suku atau budaya sendiri."],
+["Seorang pejabat hanya mau mengangkat staf yang berasal dari suku yang sama dengannya. Sikap ini mencerminkan...",["Primordialisme","Chauvinisme","Patriotisme","Liberalisme","Sekularisme"],0,"Primordialisme adalah sikap yang mendahulukan ikatan asal seperti suku, daerah, atau keturunan."],
+["Kesediaan mengorbankan jiwa dan raga demi tanah air disebut...",["Patriotisme","Nasionalisme","Kosmopolitanisme","Sukuisme","Liberalisme"],0,"Patriotisme menekankan cinta dan pengorbanan untuk tanah air. Nasionalisme lebih luas, yaitu kesadaran sebagai satu bangsa."],
+["Paham yang menempatkan kepentingan bangsa di atas kepentingan pribadi dan golongan tanpa merendahkan bangsa lain disebut...",["Nasionalisme Pancasila","Chauvinisme","Kosmopolitanisme","Liberalisme","Primordialisme"],0,"Nasionalisme Pancasila mencintai bangsa sendiri sambil tetap menghormati bangsa lain."],
+["Menurut UU No. 3 Tahun 2002 tentang Pertahanan Negara, keikutsertaan warga negara dalam bela negara diselenggarakan melalui hal berikut, kecuali...",["Pendidikan kewarganegaraan","Pelatihan dasar kemiliteran","Pengabdian sebagai prajurit TNI secara sukarela atau secara wajib","Pengabdian sesuai dengan profesi","Keanggotaan wajib dalam organisasi kemasyarakatan"],4,"Pasal 9 ayat 2 menyebut empat jalur: pendidikan kewarganegaraan, pelatihan dasar kemiliteran, pengabdian sebagai prajurit TNI, dan pengabdian sesuai profesi."],
+["Seorang dokter memilih bertugas di daerah terpencil saat wabah melanda. Bentuk keikutsertaan bela negara yang ia jalankan adalah...",["Pengabdian sesuai dengan profesi","Pelatihan dasar kemiliteran","Pengabdian sebagai prajurit TNI","Pendidikan kewarganegaraan","Bela negara secara fisik bersenjata"],0,"Dokter menyumbangkan keahliannya untuk negara, sesuai jalur pengabdian sesuai profesi."],
+["Kedudukan Pancasila sebagai sumber segala sumber hukum negara ditegaskan dalam...",["UU No. 12 Tahun 2011","UU No. 5 Tahun 2014","UU No. 24 Tahun 2009","UU No. 3 Tahun 2002","UU No. 23 Tahun 2014"],0,"Pasal 2 UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan menyatakan hal tersebut."],
+["Urutan jenis dan hierarki peraturan perundang-undangan menurut UU No. 12 Tahun 2011 yang benar adalah...",["UUD 1945, Ketetapan MPR, UU atau Perppu, Peraturan Pemerintah, Peraturan Presiden","UUD 1945, UU atau Perppu, Ketetapan MPR, Peraturan Presiden, Peraturan Pemerintah","Ketetapan MPR, UUD 1945, UU atau Perppu, Peraturan Pemerintah, Peraturan Presiden","UUD 1945, Ketetapan MPR, Peraturan Pemerintah, UU atau Perppu, Peraturan Presiden","UUD 1945, Peraturan Presiden, Ketetapan MPR, UU atau Perppu, Peraturan Pemerintah"],0,"Pasal 7 ayat 1: UUD 1945, Ketetapan MPR, UU atau Perppu, PP, Perpres, Perda Provinsi, lalu Perda Kabupaten/Kota."],
+["Undang-undang yang mengatur bendera, bahasa, dan lambang negara, serta lagu kebangsaan adalah...",["UU No. 24 Tahun 2009","UU No. 12 Tahun 2011","UU No. 20 Tahun 2003","UU No. 40 Tahun 2008","UU No. 5 Tahun 2014"],0,"UU No. 24 Tahun 2009 mengatur keempat simbol tersebut, termasuk kewajiban memakai bahasa Indonesia di ruang publik."],
+["Penggunaan tanda koma yang tepat terdapat pada kalimat...",["Saya membeli buku, pensil, dan penghapus.","Karena hujan deras kami terlambat.","Kami terlambat datang ke kantor, karena hujan turun sangat deras.","Ia membeli, buku tulis.","Rapat dihadiri oleh, kepala dinas."],0,"Koma dipakai di antara unsur pemerincian. Koma dipakai setelah anak kalimat yang mendahului induk kalimat, bukan sebaliknya."],
+["Penulisan gabungan kata yang tepat adalah...",["pertanggungjawaban","tanggungjawab","kerjasama","dipertanggung jawabkan","diberi tahukan"],0,"Gabungan kata yang mendapat awalan dan akhiran sekaligus ditulis serangkai. Tanpa imbuhan, tanggung jawab dan kerja sama ditulis terpisah."],
+["Penulisan bilangan yang sesuai kaidah adalah...",["Ada 3 orang yang hadir.","15 orang peserta tidak hadir.","Ia membeli tiga ekor kambing.","Harganya Rp 5.000,-","Peristiwa itu terjadi pada abad ke XX."],2,"Bilangan yang bisa ditulis dengan satu atau dua kata ditulis dengan huruf. Angka tidak boleh mengawali kalimat, Rp ditulis rapat, dan yang tepat abad XX atau abad ke-20."],
+["Penggunaan kata depan di yang tepat terdapat pada kalimat...",["Ia tinggal di Bekasi.","Buku itu ditaruh dimeja.","Surat itu di kirim kemarin.","Rapat di adakan besok.","Mereka bertemu didepan kantor."],0,"Kata depan di yang menunjuk tempat ditulis terpisah, sedangkan awalan di- pada kata kerja ditulis serangkai."],
+["Anda menjadi panitia seleksi, lalu seorang kerabat meminta bantuan agar lolos. Tindakan yang paling berintegritas adalah...",["Menolak dan mundur dari penilaian peserta itu","Membantu karena masih keluarga","Memberi sedikit bocoran materi","Menolak, tetapi tetap ikut menilai peserta tersebut","Menyarankan kerabat mendaftar di instansi lain agar Anda tidak perlu terlibat dalam penilaiannya"],0,"Ketika ada hubungan keluarga, pegawai wajib menyatakan konflik kepentingan dan menjauh dari proses penilaian."],
+["Pejabat pengadaan memenangkan perusahaan milik istrinya dalam lelang kantor. Perbuatan ini termasuk...",["Konflik kepentingan","Gratifikasi","Pemerasan","Penggelapan","Pungutan resmi"],0,"Kewenangan dipakai untuk menguntungkan pihak yang punya hubungan pribadi, itulah konflik kepentingan."],
+["Petugas meminta uang agar berkas warga diproses lebih cepat, padahal layanan itu gratis. Perbuatan ini termasuk...",["Pungutan liar","Gratifikasi","Hadiah yang wajar","Sumbangan sukarela","Konflik kepentingan"],0,"Meminta bayaran yang tidak diatur adalah pungutan liar. Gratifikasi berbeda karena berupa pemberian yang diterima pegawai."],
+["Pemerintah mewajibkan pengadaan barang di instansi mengutamakan produk dalam negeri. Kebijakan ini mencerminkan...",["Nasionalisme di bidang ekonomi","Chauvinisme","Primordialisme","Liberalisme ekonomi pasar bebas","Kosmopolitanisme"],0,"Mengutamakan produk dalam negeri memperkuat ekonomi bangsa tanpa merendahkan bangsa lain."],
+["Gerakan yang ingin memisahkan suatu provinsi dari Indonesia paling bertentangan dengan...",["Pasal 1 ayat 1 UUD 1945 tentang negara kesatuan","Pasal 28E ayat 3 tentang kebebasan berserikat dan berpendapat","Pasal 33 tentang perekonomian","Pasal 31 tentang pendidikan","Pasal 22E tentang pemilu"],0,"Pasal 1 ayat 1 menegaskan Indonesia sebagai negara kesatuan berbentuk republik."],
+["Seorang mahasiswa membuat aplikasi pendeteksi hoaks yang dipakai luas oleh masyarakat. Tindakannya merupakan bela negara...",["Nonfisik di bidang teknologi informasi","Fisik di bidang militer dan pertahanan negara","Fisik di bidang pertahanan udara","Melalui wajib militer","Melalui diplomasi luar negeri"],0,"Bela negara nonfisik dilakukan sesuai kemampuan dan profesi, termasuk melawan ancaman informasi."],
+["Sebuah tarian daerah diklaim negara lain sebagai budayanya. Sikap yang paling tepat adalah...",["Mendokumentasikan, mendaftarkan, dan terus melestarikan tarian tersebut","Menyerang akun media sosial warga negara itu","Memboikot semua produk negara itu sampai pemerintahnya meminta maaf secara resmi","Membiarkannya karena hanya tarian","Mengubah tarian agar berbeda"],0,"Perlindungan budaya paling kuat lewat dokumentasi, pencatatan resmi, dan pelestarian, bukan lewat permusuhan."],
+["Salah satu kesepakatan dasar MPR dalam mengamandemen UUD 1945 adalah...",["Tidak mengubah Pembukaan UUD 1945","Mengubah sistem pemerintahan menjadi parlementer","Mengganti bentuk negara menjadi federal","Menghapus semua pasal lama","Mempertahankan Penjelasan sebagai dokumen terpisah"],0,"Kesepakatan dasarnya antara lain tidak mengubah Pembukaan, tetap NKRI, mempertegas presidensial, dan memasukkan isi Penjelasan ke dalam pasal."],
+["Anda mengetahui atasan menggelembungkan biaya perjalanan dinas. Saluran pelaporan yang tepat sekaligus melindungi pelapor adalah...",["Sistem pelaporan pelanggaran instansi atau KPK","Mengunggahnya di media sosial","Menceritakannya kepada rekan kerja","Mengirim surat kaleng kepada atasan tersebut","Memberi tahu wartawan lebih dulu agar kasusnya cepat mendapat perhatian publik"],0,"Whistleblowing system menjaga kerahasiaan pelapor dan memastikan laporan ditindaklanjuti sesuai prosedur."]
+];
+const TIUS=[
+["KONKLUSI = ...",["Pendapat","Kesimpulan","Gagasan","Pendahuluan","Ringkasan"],1,"Konklusi bersinonim dengan kesimpulan."],
+["NISBI = ...",["Mutlak","Relatif","Abadi","Pasti","Sementara"],1,"Nisbi berarti relatif, tidak mutlak."],
+["EFEMERAL = ...",["Kekal","Sementara","Indah","Rapuh","Langka"],1,"Efemeral berarti hanya berlangsung sebentar atau sementara."],
+["Lawan kata PROLOG adalah...",["Dialog","Monolog","Epilog","Katalog","Analog"],2,"Prolog adalah bagian pembuka, lawannya epilog sebagai penutup."],
+["Lawan kata SPORADIS adalah...",["Jarang","Kontinu","Acak","Tersebar","Sesekali"],1,"Sporadis berarti terjadi sesekali, lawannya kontinu atau terus-menerus."],
+["Lawan kata ABSURD adalah...",["Masuk akal","Mustahil","Aneh","Ganjil","Lucu"],0,"Absurd berarti tidak masuk akal."],
+["DOKTER : STETOSKOP = ...",["Guru : Murid","Fotografer : Kamera","Petani : Sawah","Penulis : Buku","Pilot : Bandara"],1,"Stetoskop adalah alat kerja dokter, sama seperti kamera bagi fotografer."],
+["AIR : HAUS = ...",["Makanan : Lapar","Tidur : Malam","Obat : Dokter","Api : Panas","Hujan : Basah"],0,"Air menghilangkan haus, makanan menghilangkan lapar."],
+["Semua PNS wajib mengikuti apel pagi. Sebagian pegawai Dinas X adalah PNS. Kesimpulan yang tepat adalah...",["Semua pegawai Dinas X wajib apel pagi","Sebagian pegawai Dinas X wajib apel pagi","Tidak ada pegawai Dinas X yang wajib apel pagi","Semua yang apel pagi adalah pegawai Dinas X","Sebagian PNS bukan pegawai Dinas X"],1,"Hanya pegawai Dinas X yang PNS yang terkena aturan, jadi sebagian pegawai Dinas X wajib apel pagi."],
+["Jika hujan turun, jalan menjadi basah. Hari ini jalan tidak basah. Kesimpulan yang tepat adalah...",["Hari ini hujan turun","Hari ini tidak hujan","Jalan basah karena hal lain","Besok akan hujan","Tidak dapat disimpulkan"],1,"Pola modus tollens: jika p maka q, bukan q, maka bukan p."],
+["Andi lebih tinggi dari Budi. Citra lebih pendek dari Budi. Dina lebih tinggi dari Andi. Siapa yang paling tinggi?",["Andi","Budi","Citra","Dina","Tidak dapat ditentukan"],3,"Urutannya Dina, Andi, Budi, Citra. Dina paling tinggi."],
+["Semua pegawai yang disiplin mendapat bonus. Rina tidak mendapat bonus. Kesimpulan yang tepat adalah...",["Rina pegawai yang disiplin","Rina bukan pegawai yang disiplin","Rina akan mendapat bonus bulan depan","Sebagian pegawai tidak disiplin","Tidak dapat disimpulkan"],1,"Pola modus tollens: semua disiplin mendapat bonus, Rina tidak mendapat bonus, berarti Rina tidak disiplin."],
+["Sebagian peserta tes adalah lulusan S1. Semua lulusan S1 boleh mendaftar formasi analis. Kesimpulan yang tepat adalah...",["Semua peserta tes boleh mendaftar formasi analis","Sebagian peserta tes boleh mendaftar formasi analis","Semua pendaftar formasi analis adalah peserta tes","Tidak ada peserta tes yang boleh mendaftar","Sebagian lulusan S1 bukan peserta tes"],1,"Peserta yang lulusan S1 boleh mendaftar, jadi sebagian peserta tes boleh mendaftar."],
+["Jika jalan macet, Andi naik kereta. Jika Andi naik kereta, ia tiba tepat waktu. Hari ini jalan macet. Kesimpulan yang tepat adalah...",["Andi terlambat","Andi tiba tepat waktu","Andi naik mobil","Jalan tidak macet","Tidak dapat disimpulkan"],1,"Silogisme berantai: macet, maka naik kereta, maka tepat waktu."],
+["Ingkaran dari pernyataan \"Semua peserta membawa KTP\" adalah...",["Semua peserta tidak membawa KTP","Ada peserta yang tidak membawa KTP","Tidak ada peserta yang membawa KTP","Sebagian peserta membawa KTP","Peserta tidak wajib membawa KTP"],1,"Ingkaran dari semua adalah ada yang tidak."],
+["Pernyataan yang setara dengan \"Jika lulus SKD, maka ikut SKB\" adalah...",["Jika ikut SKB, maka lulus SKD","Jika tidak lulus SKD, maka tidak ikut SKB","Jika tidak ikut SKB, maka tidak lulus SKD","Lulus SKD dan tidak ikut SKB","Tidak lulus SKD atau tidak ikut SKB"],2,"Kontraposisi jika p maka q adalah jika bukan q maka bukan p, dan nilainya selalu setara."],
+["Lima orang P, Q, R, S, dan T antre. T paling depan, R paling belakang. P berada di depan Q, dan S tepat di belakang P. Siapa yang berada di urutan ketiga?",["P","Q","R","S","T"],3,"Urutannya T, P, S, Q, R. S ada di urutan ketiga."],
+["Nilai Dina lebih tinggi dari Eka. Nilai Fajar lebih rendah dari Eka, tetapi lebih tinggi dari Gita. Nilai Hani lebih tinggi dari Dina. Siapa yang nilainya paling rendah?",["Dina","Eka","Fajar","Gita","Hani"],3,"Urutan dari tertinggi: Hani, Dina, Eka, Fajar, Gita."],
+["Jika lusa adalah hari Sabtu, maka tiga hari sebelum kemarin adalah hari...",["Minggu","Senin","Sabtu","Selasa","Jumat"],0,"Lusa Sabtu berarti hari ini Kamis dan kemarin Rabu. Tiga hari sebelum Rabu adalah Minggu."],
+["Tidak ada ikan yang hidup di darat. Semua mujair adalah ikan. Kesimpulan yang tepat adalah...",["Sebagian mujair hidup di darat","Tidak ada mujair yang hidup di darat","Semua yang hidup di air adalah mujair","Sebagian ikan adalah mujair yang hidup di darat","Tidak dapat disimpulkan"],1,"Mujair termasuk ikan, dan tidak ada ikan yang hidup di darat."],
+["Rapat diadakan hari Senin atau Selasa. Rapat tidak diadakan hari Senin. Kesimpulan yang tepat adalah...",["Rapat diadakan hari Rabu","Rapat diadakan hari Selasa","Rapat dibatalkan","Rapat diadakan hari Senin dan Selasa","Tidak dapat disimpulkan"],1,"Silogisme disjungtif: salah satu pilihan gugur, maka yang lain berlaku."]
+];
+// TKP: [aspek, soal, [opsi skor 5, 4, 3, 2, 1]]
+const TKP=[
+["Pelayanan publik","Seorang warga datang lima menit sebelum loket tutup dengan berkas lengkap. Sikap Anda...",["Melayaninya sampai selesai karena berkasnya lengkap","Melayani sambil menginformasikan jam layanan agar lain kali datang lebih awal","Menerima berkas dan memastikan berkasnya diproses paling awal besok pagi","Mencatat namanya sebagai antrean prioritas untuk besok pagi","Meminta ia datang kembali besok karena jam layanan hampir habis dan proses verifikasi butuh waktu cukup lama"]],
+["Profesionalisme","Atasan memberi tugas mendadak saat pekerjaan Anda sedang menumpuk. Sikap Anda...",["Menyusun ulang prioritas lalu mengabarkan jadwalnya ke atasan","Mengerjakan tugas baru lebih dulu karena merupakan perintah atasan","Mengerjakan keduanya bergantian agar sama-sama berjalan","Meminta rekan mengambil alih sebagian pekerjaan lama","Menyampaikan kepada atasan bahwa tugas baru baru bisa dikerjakan setelah pekerjaan lama selesai agar semuanya tidak berantakan"]],
+["Sosial budaya","Rekan satu tim sering bercanda dengan menyinggung budaya daerah Anda. Sikap Anda...",["Menyampaikan secara santun bahwa candaan itu kurang nyaman","Menanggapi dengan candaan ringan yang meluruskan anggapan tentang budaya Anda","Mengalihkan pembicaraan setiap kali candaan itu muncul","Meminta atasan mengingatkannya","Membiarkannya karena maksudnya hanya bercanda dan menegurnya justru bisa membuat suasana tim menjadi canggung dan tidak nyaman"]],
+["Teknologi informasi","Kantor mulai menerapkan aplikasi persuratan elektronik. Sikap Anda...",["Mempelajarinya lebih awal dan membantu rekan","Mempelajari panduannya sampai mahir menggunakannya","Menggunakannya sambil bertanya kepada admin bila ada kendala","Mengikuti pelatihan resmi lebih dulu, baru mulai menggunakannya agar tidak salah langkah sejak awal","Memakai cara manual sementara sampai aplikasi benar-benar stabil"]],
+["Antiradikalisme","Seorang rekan membagikan ajakan menolak Pancasila di grup percakapan kantor. Sikap Anda...",["Mengingatkannya lalu melapor ke pihak berwenang","Mengingatkannya secara pribadi agar menghapus pesan tersebut","Menyanggah isi pesan di grup agar anggota lain tidak terpengaruh","Meminta admin grup menghapus pesan tersebut","Keluar dari grup agar tidak ikut terlibat, karena urusan seperti itu sebaiknya ditangani pihak yang berwenang saja"]],
+["Jejaring kerja","Anda ditugaskan berkoordinasi dengan instansi lain yang dikenal lambat merespons. Sikap Anda...",["Menghubungi PIC langsung dan menindaklanjuti berkala","Mengirim surat resmi lalu menelepon untuk memastikan surat diterima","Mengirim surat resmi dengan tembusan kepada pimpinan instansi tersebut","Mengirim surat resmi dan menunggu balasan sesuai prosedur","Meminta atasan yang berkoordinasi karena instansi tersebut biasanya lebih cepat merespons pejabat yang lebih tinggi"]],
+["Profesionalisme","Seorang pemohon menyodorkan amplop sebagai ucapan terima kasih setelah dilayani. Sikap Anda...",["Menolak dengan sopan karena layanan ini gratis","Menolak dengan sopan dan mengarahkannya mengisi survei kepuasan sebagai bentuk apresiasi","Menolak secara halus tanpa banyak penjelasan","Menerima lalu segera melaporkannya ke unit pengendalian gratifikasi","Menerima lalu menyerahkannya ke kas kantor agar pemberian itu tetap bermanfaat untuk kegiatan bersama seluruh pegawai di unit"]],
+["Profesionalisme","Kesalahan data yang Anda input baru ketahuan setelah laporan terkirim ke atasan. Sikap Anda...",["Segera melapor, menjelaskan, lalu mengirim revisi","Memperbaiki data dan mengirim ulang laporan disertai catatan perbaikan","Memperbaiki data dan mengirim ulang laporan","Menunggu arahan atasan sebelum memperbaikinya","Memperbaikinya pada laporan periode berikutnya karena laporan yang sudah terkirim sebaiknya tidak diubah lagi"]],
+["Pelayanan publik","Seorang warga lansia kesulitan mengisi formulir daring. Sikap Anda...",["Mendampinginya mengisi formulir sampai selesai","Mengisikan formulir berdasarkan data yang ia berikan","Menjelaskan langkah pengisian secara perlahan","Memberikan panduan tertulis yang mudah dipahami","Menyarankan ia datang lagi bersama keluarga yang lebih paham teknologi agar pengisiannya lebih cepat dan tepat"]],
+["Sosial budaya","Anda ditempatkan di daerah dengan bahasa dan adat yang berbeda. Sikap Anda...",["Mempelajari bahasa dan adat sambil aktif bergaul dengan warga","Mempelajari ungkapan dan kebiasaan penting yang menunjang pekerjaan","Bertanya kepada rekan setempat bila menemui adat yang belum dipahami","Menyesuaikan diri seperlunya di lingkungan kerja","Lebih banyak bergaul dengan sesama pendatang agar cepat nyaman dan pekerjaan tidak terganggu urusan adat"]],
+["Jejaring kerja","Ide Anda ditolak mayoritas peserta rapat. Sikap Anda...",["Menerima keputusan dan menjalankannya dengan sungguh-sungguh","Menerima keputusan lalu meminta masukan tentang kelemahan ide Anda","Menerima keputusan sambil menyimpan ide untuk diusulkan di kesempatan lain","Meminta waktu untuk menjelaskan ulang ide Anda","Menerima keputusan dan memilih tidak banyak mengusulkan ide lagi"]],
+["Teknologi informasi","Anda menerima email yang meminta kata sandi akun kantor dengan alasan pembaruan sistem. Sikap Anda...",["Tidak membalas dan segera melapor ke tim TI","Melaporkannya ke tim TI lalu menghapus email tersebut","Menghapus email lalu mengganti kata sandi untuk berjaga-jaga","Menandai email tersebut sebagai spam","Menghubungi pengirim untuk memastikan keasliannya sebelum memutuskan apakah kata sandi perlu diberikan"]],
+["Profesionalisme","Atasan mengkritik hasil kerja Anda di depan rekan-rekan. Sikap Anda...",["Menerima kritik dan segera memperbaiki hasil kerja","Menerima kritik lalu meminta penjelasan lebih rinci secara pribadi","Mencatat kritik tersebut untuk evaluasi diri","Menerima kritik, lalu menyampaikan kepada atasan agar lain kali disampaikan secara pribadi","Menjelaskan alasan pekerjaan Anda saat itu juga"]],
+["Jejaring kerja","Ada pegawai baru di unit Anda. Sikap Anda...",["Berkenalan, menjelaskan alur kerja, dan membantu","Mengenalkan diri dan menawarkan bantuan bila diperlukan","Mengajaknya makan siang bersama tim","Menyapanya dan menunggu ia bertanya bila butuh bantuan","Menyerahkan pengenalan kepada atasan karena itu memang bagian dari tugas pimpinan unit"]],
+["Pelayanan publik","Seorang warga marah karena layanan lambat. Sikap Anda...",["Mendengarkan dengan tenang, meminta maaf, dan memberi solusi","Meminta maaf dan berusaha mempercepat prosesnya","Menjelaskan penyebab keterlambatan secara jujur","Mempersilakan ia menyampaikan keluhan melalui kanal pengaduan resmi","Meminta ia menunggu dengan sabar sesuai antrean karena semua warga lain juga sudah menunggu cukup lama"]],
+["Antiradikalisme","Tetangga mengajak Anda ikut kajian yang mengajarkan perlawanan terhadap pemerintah dengan kekerasan. Sikap Anda...",["Menolak, menjelaskan bahayanya, lalu melapor ke pihak berwenang","Menolak dan menyampaikan bahwa kekerasan bertentangan dengan Pancasila","Menolak dan menyarankan tetangga mengikuti kajian yang moderat","Menolak secara halus dengan alasan sibuk","Datang sekali untuk memastikan isi kajian sebelum menilai, karena belum tentu semua materinya bermasalah"]],
+["Profesionalisme","Pekerjaan Anda selesai sebelum jam pulang. Sikap Anda...",["Memeriksa ulang hasil lalu menyiapkan tugas berikutnya","Menawarkan bantuan kepada rekan yang masih sibuk","Mempelajari materi yang menunjang pekerjaan","Melaporkan kepada atasan bahwa pekerjaan sudah selesai","Merapikan meja dan beristirahat sampai jam pulang karena pekerjaan hari ini memang sudah selesai semua"]],
+["Jejaring kerja","Rekan kerja sakit, padahal pekerjaannya mendesak. Sikap Anda...",["Membantu bagian mendesak sambil berkoordinasi","Membantu setelah pekerjaan sendiri selesai","Menginformasikan kondisi tersebut kepada atasan agar pembagian tugas diatur","Membantu bila atasan menugaskan","Menyarankan agar tenggatnya dinegosiasikan ulang"]],
+["Sosial budaya","Lingkungan kantor mengadakan kerja bakti pada hari libur. Sikap Anda...",["Ikut serta dan mengajak rekan lain","Ikut serta sesuai kemampuan","Ikut sebentar karena ada keperluan keluarga","Menyumbang konsumsi karena berhalangan hadir","Tidak ikut karena hari libur untuk keluarga"]],
+["Teknologi informasi","Seorang teman meminta data warga yang Anda kelola untuk keperluan usahanya. Sikap Anda...",["Menolak dan menjelaskan prosedur permohonan data resmi","Menolak karena data pribadi warga wajib dilindungi","Menyarankan ia mengajukan permohonan resmi ke instansi","Menanyakan keperluannya lalu berkonsultasi dengan atasan","Memberikan data yang tidak mencantumkan nama warga karena dianggap tidak lagi bersifat pribadi"]],
+["Profesionalisme","Target unit Anda tidak tercapai bulan lalu. Sikap Anda...",["Mengevaluasi bersama tim dan menyusun perbaikan","Menyusun strategi kerja pribadi untuk bulan berikutnya","Bekerja lebih keras agar target bulan ini tercapai","Meminta arahan atasan untuk langkah selanjutnya","Mengusulkan target diturunkan agar lebih realistis dengan jumlah pegawai dan anggaran yang tersedia"]],
+["Pelayanan publik","Seorang warga minta didahulukan karena mengaku kenal pejabat. Sikap Anda...",["Tetap melayani sesuai antrean dengan sopan","Melayani sesuai antrean tanpa menanggapi pengakuannya","Menanyakan kepada atasan bagaimana sebaiknya","Mendahulukannya bila urusannya singkat","Mendahulukannya demi menjaga hubungan baik instansi dengan pejabat yang bersangkutan"]],
+["Jejaring kerja","Anda diminta mewakili kantor dalam forum antarinstansi. Sikap Anda...",["Menyiapkan materi, aktif berdiskusi, dan menjalin kerja sama","Menyiapkan materi dan menyampaikan posisi kantor dengan jelas","Hadir, mencatat poin penting, dan melaporkannya kepada atasan","Hadir dan menyimak jalannya diskusi","Meminta rekan yang lebih berpengalaman menggantikan agar kantor terwakili dengan lebih baik di forum itu"]],
+["Profesionalisme","Anda mendapat tugas di luar bidang keahlian. Sikap Anda...",["Mempelajarinya dan bertanya kepada yang ahli","Mengerjakan sebisanya sambil belajar dari referensi","Meminta pelatihan terlebih dahulu sebelum mengerjakan","Meminta rekan yang ahli mendampingi penuh","Mengusulkan agar tugas dialihkan kepada pegawai yang lebih ahli supaya hasilnya tidak mengecewakan"]],
+["Sosial budaya","Rekan yang berbeda agama akan merayakan hari besarnya. Sikap Anda...",["Menghormatinya dan membantu mengatur jadwal tugasnya","Menghormati perayaannya dan menjaga suasana kerja tetap kondusif","Bersikap seperti biasa","Menghindari topik perayaan agar tidak salah bicara atau menyinggung perasaannya tanpa sengaja","Mempertanyakan perlunya cuti untuk perayaan itu"]],
+["Profesionalisme","Atasan meminta Anda meniru tanda tangannya agar dokumen cepat terbit. Sikap Anda...",["Menolak dengan sopan dan menawarkan cara cepat yang sesuai prosedur, misalnya tanda tangan elektronik","Menolak dan menjelaskan risiko hukumnya","Meminta atasan menandatangani sendiri saat sempat","Meminta perintah tertulis terlebih dahulu","Melakukannya karena atasan sudah mengizinkan dan dokumen itu memang harus segera terbit hari ini juga"]],
+["Teknologi informasi","Anda ditugaskan mengelola akun media sosial resmi kantor. Sikap Anda...",["Menyusun rencana konten dan cepat menanggapi warga","Mengunggah informasi layanan dan kegiatan secara rutin","Mempelajari pengelolaan akun instansi lain sebelum mulai","Mengunggah informasi bila ada kegiatan penting","Menerima tugas tetapi meminta rekan yang lebih paham media sosial mengerjakan sebagian besar kontennya"]],
+["Jejaring kerja","Seorang anggota tim tidak mengerjakan bagiannya dalam proyek. Sikap Anda...",["Menanyakan kendalanya dan mencari solusi bersama","Mengingatkannya tentang tenggat dan dampaknya bagi tim","Membahasnya dalam rapat tim agar pembagian tugas ditinjau","Melaporkannya kepada ketua tim","Mengerjakan bagiannya agar proyek tidak terlambat"]],
+["Pelayanan publik","Seorang warga salah datang ke loket yang bukan wewenang Anda. Sikap Anda...",["Menjelaskan loket yang tepat dan mengantarnya bila perlu","Menunjukkan loket yang tepat beserta berkas yang perlu disiapkan","Menunjukkan loket yang tepat","Mengarahkannya ke petugas informasi","Menyampaikan bahwa urusan itu bukan wewenang loket Anda"]],
+["Antiradikalisme","Beredar hoaks bernada memecah belah tentang daerah Anda di media sosial. Sikap Anda...",["Mengecek fakta dan meluruskannya dengan sumber resmi","Tidak menyebarkan dan melaporkan kontennya ke platform","Mengingatkan keluarga dan teman agar tidak ikut menyebarkan","Tidak menyebarkan dan menunggu klarifikasi resmi","Menanyakan kebenarannya di grup percakapan agar anggota lain bisa ikut membantu memastikan"]],
+["Pelayanan publik","Sistem antrean daring mengalami gangguan saat layanan sedang ramai. Sikap Anda...",["Beralih ke antrean manual dan melapor ke tim TI","Melaporkan gangguan ke tim TI dan meminta warga menunggu perbaikan","Melayani warga yang hadir sesuai urutan kedatangan","Menginformasikan bahwa layanan tertunda karena gangguan sistem","Menghentikan layanan sampai sistem pulih supaya tidak terjadi kesalahan data saat pencatatan manual"]],
+["Profesionalisme","Anda dipromosikan memimpin tim yang beranggotakan rekan lebih senior. Sikap Anda...",["Menghargai pengalamannya tetapi tetap tegas memimpin","Meminta masukannya dalam hal teknis","Bersikap seperti biasa dan bekerja sesuai aturan","Memberinya kelonggaran tugas sebagai bentuk penghormatan","Menghindari memberi perintah langsung kepadanya agar ia tidak merasa dilangkahi oleh pegawai yang lebih muda"]],
+["Jejaring kerja","Unit lain meminta data mendadak untuk laporan pimpinan. Sikap Anda...",["Mengirim data yang ada dulu dan mengabarkan sisanya","Mengirim data setelah memastikan semuanya lengkap","Menanyakan format dan tenggat, lalu mengerjakannya setelah tugas sendiri","Meminta permintaan disampaikan melalui surat resmi","Mengarahkan mereka meminta langsung kepada atasan Anda agar permintaan data tercatat dengan jelas"]],
+["Sosial budaya","Seorang warga dari kelompok minoritas merasa dipersulit saat mengurus layanan. Sikap Anda...",["Memastikan ia dilayani setara sesuai prosedur","Melayaninya langsung sesuai prosedur","Mendengarkan keluhannya dan mencatatnya","Menjelaskan bahwa semua warga mendapat perlakuan yang sama","Menyarankannya mengadu melalui kanal resmi karena keluhan diskriminasi perlu diproses oleh unit pengaduan"]],
+["Teknologi informasi","Anda menyusun laporan bulanan dengan mengetik ulang data yang sama setiap bulan. Sikap Anda...",["Membuat templat atau otomasi sederhana","Menggunakan templat laporan yang sudah ada","Mempelajari fitur aplikasi yang bisa mempercepat pekerjaan","Menanyakan cara kerja rekan yang lebih cepat","Tetap mengetik manual karena hasilnya sudah sesuai dan mengubah cara kerja justru berisiko menimbulkan kesalahan"]],
+["Antiradikalisme","Mahasiswa magang di unit Anda menyebarkan paham intoleran kepada rekan-rekan. Sikap Anda...",["Mengajaknya berdialog dan melapor ke pembimbing","Mengajaknya berdialog tentang pentingnya toleransi","Melaporkannya kepada pembimbing magang","Meminta rekan lain tidak menanggapinya","Membatasi interaksi dengannya agar tidak terlibat masalah yang bukan menjadi tanggung jawab Anda sebagai pegawai"]],
+["Profesionalisme","Hasil penilaian kinerja Anda di bawah harapan. Sikap Anda...",["Meminta umpan balik dan menyusun perbaikan","Mengevaluasi diri dan memperbaiki kekurangan","Menerima hasil penilaian","Membandingkannya dengan penilaian rekan untuk mencari tahu penyebabnya","Mengajukan keberatan atas penilaian tersebut"]],
+["Jejaring kerja","Komunitas warga mengundang kantor Anda untuk menyosialisasikan program baru. Sikap Anda...",["Menyambut undangan dengan materi yang sesuai kebutuhan","Menyambut undangan dan menyiapkan materi standar","Mengusulkan agar sosialisasi disesuaikan dengan jadwal kantor","Mengirimkan bahan sosialisasi tertulis","Meminta perwakilan komunitas datang ke kantor agar sosialisasi bisa memakai fasilitas dan bahan yang lengkap"]],
+["Pelayanan publik","Warga yang sedang sakit meminta layanan mendesak, tetapi satu syaratnya belum lengkap. Sikap Anda...",["Membantu mencari jalan keluar yang sesuai aturan","Menjelaskan syarat yang kurang dan cara melengkapinya secepatnya","Berkonsultasi dengan atasan tentang kemungkinan kebijakan khusus","Meminta ia melengkapi berkas terlebih dahulu","Memproses permohonannya meski berkas belum lengkap atas dasar kemanusiaan karena kondisinya sedang sakit"]],
+["Profesionalisme","Rapat penting bentrok dengan pelatihan yang sudah Anda daftarkan. Sikap Anda...",["Menanyakan prioritas kepada atasan","Menghadiri rapat dan meminta materi pelatihan dari panitia","Menghadiri pelatihan dan meminta notula rapat","Menghadiri kegiatan yang lebih dulu dijadwalkan","Menghadiri kegiatan yang lebih menarik bagi Anda karena keduanya sama-sama bermanfaat untuk pekerjaan"]],
+["Sosial budaya","Rapat warga di lokasi tugas Anda memakai bahasa daerah yang belum Anda pahami. Sikap Anda...",["Meminta rekan menerjemahkan sambil belajar","Meminta izin agar poin penting disampaikan juga dalam bahasa Indonesia","Mencatat dan menanyakannya setelah rapat","Mengikuti rapat sebisanya","Meminta rapat sepenuhnya memakai bahasa Indonesia karena itu bahasa resmi dalam kegiatan pemerintahan"]],
+["Teknologi informasi","Laptop kantor berisi data penting terindikasi terkena virus. Sikap Anda...",["Memutus jaringan dan melapor ke tim TI","Segera melapor ke tim TI","Menjalankan antivirus sendiri","Menyalin data penting ke flashdisk agar aman","Mematikan laptop dan memakainya lagi besok karena virus biasanya hilang setelah komputer dinyalakan ulang"]],
+["Jejaring kerja","Rekan dari unit lain sering meminta bantuan untuk pekerjaan di luar tugas Anda. Sikap Anda...",["Membantu sekaligus mengajarinya","Membantu bila tidak mengganggu tugas utama dan mengarahkannya ke pihak yang tepat","Membantu setelah tugas sendiri selesai","Menyampaikan bahwa Anda sedang sibuk","Menolak karena di luar tugas Anda"]],
+["Antiradikalisme","Anda menemukan konten ajakan kekerasan atas nama agama di media sosial. Sikap Anda...",["Melaporkannya ke platform dan kanal aduan pemerintah tanpa ikut menyebarkannya","Melaporkannya ke platform","Menulis komentar bantahan di unggahan tersebut","Mengabaikannya dan tidak membagikannya","Membagikannya disertai peringatan agar keluarga dan teman tahu bahaya konten seperti itu"]],
+["Pelayanan publik","Hasil survei menunjukkan layanan unit Anda dinilai lambat. Sikap Anda...",["Mencari tahapan terlama dan menyederhanakannya","Mempercepat pekerjaan pribadi agar antrean berkurang","Menyampaikan hasil survei kepada atasan","Menunggu kebijakan perbaikan dari pimpinan","Menganggap survei kurang mewakili karena respondennya sedikit dan sebagian besar mengisi saat sedang kesal"]],
+["Pelayanan publik","Seorang warga meminta nomor telepon pribadi Anda agar mudah bertanya soal layanan. Sikap Anda...",["Memberikan nomor layanan resmi kantor dan memastikan pertanyaannya dijawab melalui kanal itu","Memberikan nomor layanan resmi kantor","Menyarankan ia datang langsung ke kantor bila ada pertanyaan","Memberikan nomor pribadi khusus untuk pertanyaan mendesak","Memberikan nomor pribadi agar warga merasa terbantu dan pertanyaannya bisa dijawab kapan saja"]],
+["Profesionalisme","Rekan meminta Anda menitipkan absennya karena ia akan terlambat. Sikap Anda...",["Menolak dan mengingatkannya agar jujur","Menolak dengan halus","Menyarankan ia melaporkan keterlambatannya kepada atasan","Menolak tanpa mempermasalahkannya lebih jauh","Membantu sekali ini karena ia sedang ada masalah keluarga dan keterlambatannya hanya sebentar"]],
+["Jejaring kerja","Proyek bersama unit lain tersendat karena perbedaan prosedur kerja. Sikap Anda...",["Mengusulkan pertemuan untuk menyepakati alur kerja bersama","Menyesuaikan diri dengan prosedur unit lain agar proyek berjalan","Meminta atasan kedua unit menentukan prosedur yang dipakai","Tetap memakai prosedur unit sendiri sambil menjelaskan alasannya","Menunggu unit lain menyesuaikan diri"]],
+["Sosial budaya","Panitia merencanakan acara kantor di lokasi yang sulit diakses rekan pengguna kursi roda. Sikap Anda...",["Mengusulkan lokasi yang aksesibel","Menanyakan kebutuhan rekan tersebut lalu menyampaikannya kepada panitia","Menawarkan diri mendampingi rekan tersebut di lokasi","Menyerahkan keputusan sepenuhnya kepada panitia","Menganggap rekan tersebut boleh memilih tidak hadir"]],
+["Teknologi informasi","Rekan meminta dokumen rahasia dikirim lewat aplikasi pesan pribadi agar cepat. Sikap Anda...",["Memakai sistem resmi kantor yang aksesnya terbatas","Menanyakan kepada atasan kanal yang diizinkan","Mengirimkan dokumen dengan kata sandi","Mencetak dan menyerahkannya langsung","Mengirimkannya lewat aplikasi pesan pribadi karena lebih cepat dan rekan tersebut bisa dipercaya"]],
+["Antiradikalisme","Anda diminta menjadi narasumber sosialisasi bahaya radikalisme di sekolah. Sikap Anda...",["Menyiapkan materi menarik dengan contoh nyata","Menerima dan memakai materi standar dari kantor","Menerima dan mengajak rekan yang lebih berpengalaman","Menerima bila tidak bentrok dengan pekerjaan","Menyarankan sekolah mengundang ahli karena topik radikalisme terlalu sensitif untuk dibawakan pegawai biasa"]],
+["Pelayanan publik","Anda mendapati prosedur layanan membingungkan banyak warga. Sikap Anda...",["Mengusulkan prosedur lebih sederhana","Menyusun panduan ringkas untuk warga","Menjelaskan prosedur kepada setiap warga yang bertanya","Menyampaikan keluhan warga kepada atasan","Tetap menjalankan prosedur yang ada karena sudah ditetapkan pimpinan dan bukan wewenang Anda untuk mengubahnya"]],
+["Profesionalisme","Anda tahu atasan keliru mengutip data dalam bahan rapat yang akan segera dimulai. Sikap Anda...",["Segera mengoreksinya secara pribadi sebelum rapat","Mengirim pesan berisi data yang benar","Menyiapkan data yang benar untuk disampaikan bila ditanya","Menyampaikan koreksi setelah rapat selesai","Membiarkannya karena atasan lebih memahami konteks data yang ia kutip"]],
+["Jejaring kerja","Kantor Anda dan dinas lain ternyata menyiapkan program yang serupa. Sikap Anda...",["Mengusulkan kolaborasi program","Berbagi data dengan dinas tersebut","Mempelajari program mereka sebagai pembanding","Melanjutkan program sendiri sesuai rencana","Mempercepat program sendiri agar terlaksana lebih dulu dan kantor Anda mendapat penilaian kinerja yang baik"]],
+["Sosial budaya","Warga sekitar kantor protes karena parkir kendaraan pegawai menghalangi jalan. Sikap Anda...",["Menata parkir bersama pegawai dan berdialog dengan warga","Meminta maaf kepada warga dan menyampaikannya kepada pimpinan","Memarkir kendaraan Anda sendiri dengan tertib","Menunggu pimpinan menanggapi protes tersebut","Menganggap jalan umum boleh dipakai siapa saja selama kendaraan tidak menghalangi rumah warga secara langsung"]],
+["Teknologi informasi","Data di aplikasi berbeda dengan dokumen fisik yang Anda pegang. Sikap Anda...",["Menelusuri dan memperbaiki data yang salah","Mencocokkan dengan dokumen fisik lalu memperbarui aplikasi","Melaporkan perbedaan itu kepada atasan","Memakai data aplikasi karena lebih baru","Membiarkannya sampai ada pemeriksaan agar perbaikan dilakukan sekaligus oleh pihak yang berwenang"]],
+["Antiradikalisme","Seorang kerabat mulai menutup diri dan menganggap orang berbeda keyakinan sebagai musuh. Sikap Anda...",["Mengajaknya berdialog dengan sabar","Mengajaknya berdiskusi tentang toleransi","Meminta tokoh agama setempat menasihatinya","Mengawasi aktivitasnya","Menjaga jarak agar tidak terpengaruh, karena pandangan seseorang soal keyakinan adalah urusan pribadinya"]],
+["Pelayanan publik","Seorang warga mengeluhkan layanan di media sosial dengan informasi yang keliru. Sikap Anda...",["Menanggapi dengan sopan dan meluruskan informasinya","Menghubunginya secara pribadi untuk menyelesaikan masalahnya","Meluruskan informasi melalui akun resmi","Melaporkannya kepada pengelola media sosial kantor","Meminta warga menghapus unggahannya karena informasi yang keliru bisa merusak nama baik instansi"]],
+["Profesionalisme","Anda diminta lembur pada hari yang sama dengan acara keluarga penting. Sikap Anda...",["Menuntaskan bagian mendesak lalu mengatur sisanya dengan atasan","Menyampaikan kondisi kepada atasan dan menawarkan menyelesaikannya esok pagi","Meminta rekan menggantikan dengan imbal balik di lain waktu","Menerima lembur dan membatalkan acara keluarga","Menolak lembur karena acara keluarga sudah direncanakan jauh hari dan pekerjaan bisa dilanjutkan besok"]],
+["Jejaring kerja","Rekan senior enggan berbagi ilmu kepada pegawai baru seperti Anda. Sikap Anda...",["Mendekatinya dengan sopan, menunjukkan kesungguhan belajar, dan menawarkan bantuan","Bertanya singkat pada saat yang tepat","Belajar dari sumber lain","Meminta atasan menugaskannya membimbing Anda","Berhenti bertanya kepadanya dan mencari tahu sendiri agar tidak dianggap merepotkan pegawai senior"]],
+["Pelayanan publik","Antrean warga panjang, sementara rekan di loket sebelah belum kembali dari istirahat. Sikap Anda...",["Meminta atasan segera mengisi loket yang kosong","Mempercepat layanan di loket sendiri tanpa mengurangi ketelitian","Menghubungi rekan agar segera kembali","Menginformasikan perkiraan waktu tunggu kepada warga","Meminta warga bersabar karena loket di sebelah memang sedang dalam jam istirahat pegawai"]],
+["Pelayanan publik","Seorang warga tidak bisa membaca dan menulis saat mengurus layanan. Sikap Anda...",["Membacakan formulir dan membantu mengisinya","Membantu mengisikan formulirnya","Meminta petugas lain membantunya","Memberikan contoh formulir yang sudah terisi","Meminta ia datang lagi bersama pendamping yang bisa membaca agar data yang diisikan tidak keliru"]],
+["Pelayanan publik","Layanan daring sedang gangguan dan warga menelepon dengan marah. Sikap Anda...",["Meminta maaf dan mencatat kontaknya untuk dikabari","Meminta maaf dan menyarankan mencoba lagi beberapa jam kemudian","Menyarankan datang langsung ke kantor","Menjelaskan bahwa gangguan di luar kendali Anda","Mengakhiri telepon dengan sopan karena belum ada informasi yang bisa disampaikan kepada warga saat ini"]],
+["Pelayanan publik","Berkas seorang warga hilang di bagian Anda. Sikap Anda...",["Segera menelusuri dan jujur memberi tahu warga","Menelusuri berkas sampai ketemu sebelum memberi tahu warga","Melapor kepada atasan dan menunggu arahan","Meminta warga menyerahkan berkas ulang","Mengatakan berkas masih diproses sambil terus mencarinya agar warga tidak khawatir berlebihan dan kecewa"]],
+["Pelayanan publik","Seorang warga penyandang tunarungu datang ke loket Anda. Sikap Anda...",["Berkomunikasi lewat tulisan atau isyarat sederhana dengan sabar sampai layanannya selesai","Berkomunikasi lewat tulisan","Meminta pendampingnya menjelaskan","Memberikan brosur layanan","Meminta ia kembali bersama pendamping agar komunikasi lebih lancar dan tidak terjadi salah paham"]],
+["Pelayanan publik","Seorang warga mengeluhkan sikap rekan Anda yang ketus. Sikap Anda...",["Meminta maaf, menuntaskan layanannya, lalu menyampaikan masukan itu kepada rekan secara baik","Meminta maaf dan menuntaskan layanannya","Menyarankan warga mengisi kotak pengaduan","Menjelaskan bahwa rekan Anda sedang lelah","Membela rekan Anda karena warga sering salah menangkap nada bicara petugas yang sedang sibuk melayani"]],
+["Jejaring kerja","Dalam rapat lintas instansi, peserta dari instansi lain menyalahkan kantor Anda. Sikap Anda...",["Mendengarkan lalu mengklarifikasi dengan data","Mengklarifikasi dengan data yang ada","Mencatat keluhan untuk disampaikan kepada pimpinan","Diam agar rapat tidak memanas","Balik menyalahkan instansi tersebut karena data menunjukkan keterlambatan justru berasal dari pihak mereka"]],
+["Jejaring kerja","Anda punya ide perbaikan yang membutuhkan dukungan unit lain. Sikap Anda...",["Membahas usulan langsung dengan unit terkait","Menyampaikan ide kepada atasan agar diteruskan","Menunggu rapat koordinasi berikutnya","Menjalankan bagian yang bisa dikerjakan unit Anda saja","Menyimpan ide itu dulu karena mengurus dukungan unit lain biasanya memakan waktu lama"]],
+["Jejaring kerja","Tim Anda berisi pegawai lintas generasi yang sering salah paham soal cara berkomunikasi. Sikap Anda...",["Mengusulkan kesepakatan cara berkomunikasi tim","Menyesuaikan cara berkomunikasi dengan setiap rekan","Lebih banyak berkomunikasi secara tertulis agar jelas","Mengikuti cara berkomunikasi pegawai senior","Menghindari diskusi yang tidak perlu agar perbedaan cara berkomunikasi tidak memicu konflik"]],
+["Jejaring kerja","Rekan dari unit lain meminta data yang bersifat terbatas. Sikap Anda...",["Menanyakan keperluan dan dasar permintaannya, lalu memberikannya sesuai prosedur dan izin","Meminta ia mengajukan permintaan resmi","Meminta izin atasan","Memberikan sebagian data","Memberikan seluruh data yang diminta karena sesama pegawai pemerintah wajib saling membantu"]],
+["Sosial budaya","Anda diundang jamuan warga di tempat tugas baru yang kebiasaan makannya berbeda. Sikap Anda...",["Hadir, menghargai jamuan, dan menyampaikan dengan sopan bila ada makanan yang tidak bisa Anda makan","Hadir dan menyesuaikan diri dengan suasana","Hadir sebentar lalu pamit","Mengirim titipan karena berhalangan","Menolak undangan dengan alasan sibuk agar tidak perlu menjelaskan pantangan makanan kepada warga setempat"]],
+["Sosial budaya","Seorang rekan sering memakai bahasa daerah dalam rapat sehingga peserta lain tidak paham. Sikap Anda...",["Mengingatkan dengan santun agar rapat memakai bahasa Indonesia supaya semua paham","Menerjemahkan untuk rekan yang tidak paham","Menyampaikannya kepada pimpinan rapat","Membiarkannya karena sudah kebiasaan","Ikut memakai bahasa daerah agar suasana rapat lebih akrab dan rekan tersebut tidak merasa ditegur"]],
+["Sosial budaya","Masyarakat adat menolak proyek pemerintah di tanah ulayat mereka. Sikap Anda sebagai petugas...",["Memfasilitasi dialog dengan tokoh adat","Menjelaskan manfaat proyek kepada warga","Meminta atasan menunda proyek","Melanjutkan proyek sesuai jadwal","Meminta aparat mengamankan lokasi agar proyek dapat berjalan sesuai jadwal yang sudah ditetapkan"]],
+["Sosial budaya","Seorang kenalan merendahkan rekan Anda karena latar belakang ekonominya. Sikap Anda...",["Menegurnya dengan santun","Membela rekan tersebut di depan orang lain","Mengalihkan pembicaraan","Diam saja","Ikut tertawa agar suasana tetap cair, lalu menghibur rekan tersebut setelah kenalan itu pergi"]],
+["Sosial budaya","Sekelompok warga merasa dianaktirikan dalam program bantuan desa. Sikap Anda...",["Menjelaskan kriteria dan mengecek ulang data","Menjelaskan kriteria penerima bantuan","Mengajak tokoh masyarakat menenangkan warga","Meminta mereka mengajukan keberatan tertulis","Mengabaikannya karena data penerima sudah final dan perubahan hanya akan menunda penyaluran bantuan"]],
+["Teknologi informasi","Atasan Anda kesulitan memakai aplikasi kantor dan meminta bantuan. Sikap Anda...",["Mendampingi dan membuat panduan","Membantu setiap kali diminta","Mengerjakan bagian aplikasinya untuk atasan","Menyarankan ia ikut pelatihan","Menyarankan ia meminta bantuan tim TI karena mengajari aplikasi bukan bagian dari tugas Anda"]],
+["Teknologi informasi","Seorang rekan menempelkan kata sandi akun kantor di layar monitornya. Sikap Anda...",["Mengingatkan risikonya dan memberi saran aman","Mengingatkannya agar menyimpan kertas itu di laci","Melaporkannya ke tim TI","Membiarkannya karena itu urusannya","Mencatat kata sandi itu untuk berjaga-jaga bila rekan tersebut lupa atau sedang tidak masuk kantor"]],
+["Teknologi informasi","Kantor akan mendigitalkan arsip, tetapi banyak pegawai menolak. Sikap Anda...",["Ikut menjalankan dan menunjukkan manfaatnya","Mendukung dan mempelajari sistemnya","Menjalankannya bila sudah diwajibkan","Menunggu rekan lain mencoba lebih dulu","Ikut menolak karena arsip fisik lebih aman dari peretasan dan tidak bergantung pada listrik"]],
+["Teknologi informasi","Grup percakapan kantor penuh pesan yang tidak relevan sehingga informasi penting tenggelam. Sikap Anda...",["Mengusulkan aturan grup","Menyematkan informasi penting di grup","Membaca seluruh pesan dengan teliti","Membisukan grup","Keluar dari grup karena informasi penting tetap bisa ditanyakan langsung kepada rekan"]],
+["Teknologi informasi","Anda tidak sengaja mengirim dokumen internal ke grup yang salah. Sikap Anda...",["Menghapus pesan dan melapor kepada atasan","Menghapus pesan dan meminta maaf di grup","Menghapus pesan saja","Membiarkannya karena dokumennya tidak terlalu penting","Diam dan berharap tidak ada yang membaca karena menghapus pesan justru menarik perhatian anggota grup"]],
+["Profesionalisme","Anda ditawari pekerjaan sampingan yang waktunya bentrok dengan jam kerja. Sikap Anda...",["Menolak karena wajib bekerja penuh waktu","Menerima hanya jika bisa dikerjakan di luar jam kerja tanpa konflik kepentingan","Meminta izin atasan","Menerima sambil berusaha menjaga pekerjaan utama","Menerima karena penghasilannya lebih besar"]],
+["Profesionalisme","Tenggat pekerjaan sangat mepet sehingga kualitas hasil berisiko turun. Sikap Anda...",["Mengabari atasan lebih awal","Lembur agar tenggat dan kualitas sama-sama terpenuhi","Menyerahkan tepat waktu dengan hasil seadanya","Meminta tambahan waktu saat tenggat sudah dekat","Menyerahkan pekerjaan terlambat tanpa kabar karena hasil yang baik lebih penting daripada tepat waktu"]],
+["Profesionalisme","Seorang rekan mengakui hasil kerja Anda sebagai miliknya di depan atasan. Sikap Anda...",["Mengklarifikasi kepada rekan secara pribadi","Menyampaikan kontribusi Anda kepada atasan dengan bukti","Membiarkannya dan bekerja lebih baik lagi","Menceritakannya kepada rekan lain","Menolak bekerja sama lagi dengannya agar kejadian yang sama tidak terulang pada pekerjaan berikutnya"]],
+["Profesionalisme","Rapat di unit Anda sering molor karena banyak peserta terlambat. Sikap Anda...",["Mengusulkan aturan waktu dan mencontohkannya","Selalu datang tepat waktu","Datang sedikit terlambat menyesuaikan kebiasaan","Mengerjakan hal lain sambil menunggu","Ikut datang terlambat karena rapat toh tidak pernah dimulai tepat waktu"]],
+["Profesionalisme","Anda dipercaya memegang uang kas kegiatan kantor. Sikap Anda...",["Mencatat dan melaporkan secara terbuka","Mencatat transaksi dan menyimpan buktinya","Melaporkan bila diminta","Mencatat hanya transaksi yang besar","Memakainya sementara untuk keperluan pribadi yang mendesak lalu menggantinya sebelum laporan dibuat"]],
+["Profesionalisme","Atasan baru menerapkan cara kerja yang berbeda dari sebelumnya. Sikap Anda...",["Menyesuaikan diri sambil memberi masukan","Menyesuaikan diri dengan cara baru","Menjalankannya sambil menunggu hasilnya","Membandingkannya terus dengan cara lama","Tetap memakai cara lama karena sudah terbukti berhasil selama bertahun-tahun"]],
+["Antiradikalisme","Dalam sebuah forum, peserta muda bertanya pendapat Anda tentang ideologi yang ingin mengganti Pancasila. Sikap Anda...",["Menjelaskan bahwa Pancasila dan NKRI adalah kesepakatan bangsa, lalu mengajak berdiskusi secara sehat","Menyatakan tidak setuju dengan ideologi itu","Mengalihkan ke topik lain","Menolak menjawab","Menyatakan semua pendapat sah saja karena forum diskusi seharusnya menjadi tempat bebas bertukar pikiran"]],
+["Antiradikalisme","Media sosial anak muda di lingkungan Anda dibanjiri konten ekstrem. Sikap Anda...",["Membuat konten tandingan yang positif","Melaporkan konten tersebut ke platform","Mengingatkan keluarga agar waspada","Tidak ikut menyebarkannya","Membalas dengan komentar keras agar pembuat konten tahu bahwa banyak orang menentang isinya"]],
+["Antiradikalisme","Anda diajak menghadiri acara sebuah organisasi yang sudah dinyatakan terlarang. Sikap Anda...",["Menolak lalu melapor","Menolak dan menjelaskan bahwa organisasi itu terlarang","Menolak secara halus","Bertanya dulu tentang isi acaranya","Datang karena diajak teman"]],
+["Antiradikalisme","Seorang pegawai baru tertutup dan sering membagikan konten intoleran. Sikap Anda...",["Berdialog lalu melapor bila perlu","Mengajaknya berdialog secara pribadi","Melaporkannya kepada atasan","Menghindarinya","Membicarakannya dengan rekan lain untuk memastikan apakah orang lain juga merasa ada yang janggal darinya"]]
+];
+
+// ===== Generator soal TIU angka =====
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rp=n=>"Rp"+Math.round(n).toLocaleString("id-ID");
+const num=n=>(Math.round(n*100)/100).toLocaleString("id-ID");
+function mk(q,ans,cands,exp,f=num){
+  const rd=x=>Math.round(x*100)/100;ans=rd(ans);cands=cands.map(rd);
+  const set=[ans];
+  for(const c of cands){if(set.length>=5)break;if(c>0&&!set.includes(c))set.push(c)}
+  let k=1;while(set.length<5){const c=ans+k*(k%2?1:-1)*Math.max(1,Math.round(ans*.05));if(c>0&&!set.includes(c))set.push(c);k++}
+  const o=shuf(set);return [q,o.map(f),o.indexOf(ans),exp];
+}
+// ===== Tabel data generator =====
+const BAKU=[["aktivitas","aktifitas"],["analisis","analisa"],["apotek","apotik"],["kuitansi","kwitansi"],["praktik","praktek"],["risiko","resiko"],["sistem","sistim"],["teknik","tehnik"],["jadwal","jadual"],["karier","karir"],["kualitas","kwalitas"],["frekuensi","frekwensi"],["ijazah","ijasah"],["izin","ijin"],["nasihat","nasehat"],["objek","obyek"],["provinsi","propinsi"],["sekadar","sekedar"],["silakan","silahkan"],["standar","standart"],["efektif","efektip"],["hakikat","hakekat"],["jenazah","jenasah"],["kategori","katagori"],["mengubah","merubah"],["napas","nafas"],["telanjur","terlanjur"],["utang","hutang"],["zaman","jaman"],["cendekiawan","cendikiawan"],["konkret","kongkrit"],["imbau","himbau"],["saksama","seksama"],["antre","antri"]];
+const PASAL=[["Pasal 1 ayat 1","Negara Indonesia ialah Negara Kesatuan yang berbentuk Republik"],["Pasal 1 ayat 2","Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar"],["Pasal 1 ayat 3","Negara Indonesia adalah negara hukum"],["Pasal 3 ayat 1","MPR berwenang mengubah dan menetapkan Undang-Undang Dasar"],["Pasal 6A ayat 1","Presiden dan Wakil Presiden dipilih dalam satu pasangan secara langsung oleh rakyat"],["Pasal 7C","Presiden tidak dapat membekukan dan/atau membubarkan DPR"],["Pasal 10","Presiden memegang kekuasaan yang tertinggi atas Angkatan Darat, Angkatan Laut, dan Angkatan Udara"],["Pasal 11 ayat 1","Presiden dengan persetujuan DPR menyatakan perang, membuat perdamaian dan perjanjian dengan negara lain"],["Pasal 20 ayat 1","DPR memegang kekuasaan membentuk undang-undang"],["Pasal 22E ayat 1","Pemilihan umum dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil setiap lima tahun sekali"],["Pasal 23E ayat 1","Pemeriksaan pengelolaan dan tanggung jawab keuangan negara dilakukan oleh BPK yang bebas dan mandiri"],["Pasal 27 ayat 1","Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan"],["Pasal 27 ayat 2","Tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan"],["Pasal 28E ayat 3","Setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat"],["Pasal 28F","Setiap orang berhak untuk berkomunikasi dan memperoleh informasi"],["Pasal 29 ayat 2","Negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan beribadat menurut agamanya"],["Pasal 30 ayat 1","Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara"],["Pasal 31 ayat 1","Setiap warga negara berhak mendapat pendidikan"],["Pasal 31 ayat 4","Negara memprioritaskan anggaran pendidikan sekurang-kurangnya 20% dari APBN dan APBD"],["Pasal 33 ayat 3","Bumi, air, dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara untuk sebesar-besar kemakmuran rakyat"],["Pasal 34 ayat 1","Fakir miskin dan anak-anak yang terlantar dipelihara oleh negara"],["Pasal 35","Bendera Negara Indonesia ialah Sang Merah Putih"],["Pasal 36","Bahasa Negara ialah Bahasa Indonesia"],["Pasal 36A","Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika"],["Pasal 36B","Lagu Kebangsaan ialah Indonesia Raya"],["Pasal 37 ayat 5","Bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan"]];
+const LEMB=["Mahkamah Konstitusi","Mahkamah Agung","Komisi Yudisial","BPK","MPR","DPR","DPD","Presiden"];
+const WEW=[["menguji undang-undang terhadap UUD","Mahkamah Konstitusi"],["memutus pembubaran partai politik","Mahkamah Konstitusi"],["memutus perselisihan hasil pemilihan umum","Mahkamah Konstitusi"],["memutus sengketa kewenangan lembaga negara","Mahkamah Konstitusi"],["mengadili pada tingkat kasasi","Mahkamah Agung"],["menguji peraturan di bawah undang-undang terhadap undang-undang","Mahkamah Agung"],["mengusulkan pengangkatan hakim agung","Komisi Yudisial"],["memeriksa pengelolaan dan tanggung jawab keuangan negara","BPK"],["mengubah dan menetapkan UUD","MPR"],["melantik presiden dan wakil presiden","MPR"],["memegang kekuasaan membentuk undang-undang","DPR"],["mengajukan RUU yang berkaitan dengan otonomi daerah kepada DPR","DPD"],["memberi grasi dan rehabilitasi dengan memperhatikan pertimbangan MA","Presiden"],["memberi amnesti dan abolisi dengan memperhatikan pertimbangan DPR","Presiden"]];
+const SILA=[["Menghormati pemeluk agama lain yang sedang beribadah",1],["Tidak memaksakan agama kepada orang lain",1],["Memberi kesempatan rekan kerja menjalankan ibadah",1],["Menjadi relawan korban bencana tanpa membeda-bedakan",2],["Mengakui persamaan derajat setiap manusia",2],["Berani membela kebenaran dan keadilan",2],["Tidak semena-mena terhadap orang lain",2],["Mengutamakan kepentingan bangsa di atas kepentingan pribadi",3],["Menjaga persatuan di tengah keberagaman",3],["Rela berkorban untuk kepentingan bangsa dan negara",3],["Bangga sebagai bangsa Indonesia dan cinta tanah air",3],["Menghormati dan melaksanakan hasil musyawarah",4],["Tidak memaksakan kehendak kepada orang lain dalam rapat",4],["Mengutamakan musyawarah dalam mengambil keputusan bersama",4],["Tidak bergaya hidup mewah",5],["Menghargai hasil karya orang lain",5],["Suka bekerja keras",5],["Tidak menggunakan hak milik untuk hal yang merugikan kepentingan umum",5]];
+const SEJ=[["Berdirinya Budi Utomo","20 Mei 1908"],["Ikrar Sumpah Pemuda","28 Oktober 1928"],["Pembukaan sidang pertama BPUPKI","29 Mei 1945"],["Pidato Soekarno tentang lahirnya Pancasila","1 Juni 1945"],["Penandatanganan Piagam Jakarta","22 Juni 1945"],["Pembukaan sidang kedua BPUPKI","10 Juli 1945"],["Pembentukan PPKI","7 Agustus 1945"],["Proklamasi kemerdekaan","17 Agustus 1945"],["Pengesahan UUD 1945 oleh PPKI","18 Agustus 1945"],["Pertempuran Surabaya","10 November 1945"],["Pengakuan kedaulatan oleh Belanda hasil KMB","27 Desember 1949"],["Kembalinya RIS menjadi NKRI","17 Agustus 1950"],["Deklarasi Djuanda","13 Desember 1957"],["Dekrit Presiden","5 Juli 1959"]];
+const SIN=[["konklusi","kesimpulan"],["nisbi","relatif"],["efemeral","sementara"],["absah","sah"],["adaptasi","penyesuaian"],["ambigu","bermakna ganda"],["anomali","penyimpangan"],["apatis","acuh tak acuh"],["asumsi","anggapan"],["defisit","kekurangan"],["eksplisit","tersurat"],["implisit","tersirat"],["euforia","kegembiraan berlebihan"],["fiktif","rekaan"],["friksi","pergesekan"],["hipotesis","dugaan sementara"],["kredibel","tepercaya"],["mutakhir","terbaru"],["nirlaba","tidak mencari untung"],["otentik","asli"],["paradoks","pertentangan"],["polemik","perdebatan"],["prematur","sebelum waktunya"],["rekonsiliasi","pemulihan hubungan"],["sinergi","kerja sama"],["spekulasi","untung-untungan"],["transparan","terbuka"],["vakum","kosong"],["verifikasi","pemeriksaan kebenaran"],["insomnia","sukar tidur"]];
+const ANT=[["prolog","epilog"],["sporadis","kontinu"],["absurd","masuk akal"],["optimis","pesimis"],["defisit","surplus"],["statis","dinamis"],["ekspor","impor"],["mayoritas","minoritas"],["abstrak","konkret"],["heterogen","homogen"],["sentralisasi","desentralisasi"],["inferior","superior"],["makro","mikro"],["ofensif","defensif"],["permanen","temporer"],["rigid","fleksibel"],["vertikal","horizontal"],["maksimal","minimal"],["insentif","disinsentif"],["konvergen","divergen"],["ekstrovert","introvert"],["amatir","profesional"],["progresif","konservatif"],["eksplisit","implisit"],["sinonim","antonim"]];
+const ANA=[["Dokter","Stetoskop","Fotografer","Kamera"],["Petani","Cangkul","Pelukis","Kuas"],["Air","Haus","Makanan","Lapar"],["Mobil","Bensin","Lampu","Listrik"],["Jam","Waktu","Termometer","Suhu"],["Penulis","Novel","Komponis","Lagu"],["Hujan","Banjir","Kemarau","Kekeringan"],["Gula","Manis","Garam","Asin"],["Pilot","Pesawat","Nakhoda","Kapal"],["Kaki","Sepatu","Tangan","Sarung tangan"],["Mata","Melihat","Telinga","Mendengar"],["Api","Panas","Es","Dingin"],["Siang","Matahari","Malam","Bulan"],["Penjahit","Jarum","Tukang kayu","Gergaji"],["Hakim","Pengadilan","Guru","Sekolah"],["Benang","Kain","Batu bata","Tembok"]];
+const qo=(q,a,w,exp)=>({q,o:[{t:a,sc:5},...w.map(t=>({t,sc:0}))],exp});
+const some=(a,n,ex=[])=>shuf(a.filter(x=>!ex.includes(x))).slice(0,n);
+const SL=["Sila pertama","Sila kedua","Sila ketiga","Sila keempat","Sila kelima"];
+const TGEN=[
+()=>{const [p,...o]=shuf(BAKU),w=o.slice(0,4);return qo("Penulisan kata baku yang tepat adalah...",p[0],w.map(x=>x[1]),`Bentuk baku: ${p[0]}. Pilihan lain seharusnya ditulis ${w.map(x=>x[0]).join(", ")}.`)},
+()=>{const [p,...o]=shuf(BAKU);return qo("Kata berikut yang tidak baku adalah...",p[1],o.slice(0,4).map(x=>x[0]),`${p[1]} tidak baku. Bentuk bakunya ${p[0]}.`)},
+()=>{const t=shuf(BAKU).slice(0,3),f=m=>t.map((p,i)=>p[m>>i&1]).join(", ");return qo("Kelompok kata yang semuanya baku adalah...",f(0),shuf([1,2,3,4,5,6,7]).slice(0,4).map(f),`Bentuk baku: ${f(0)}.`)},
+()=>{const [p,...o]=shuf(PASAL);return qo(`Ketentuan "${p[1]}" terdapat dalam UUD 1945...`,p[0],o.slice(0,4).map(x=>x[0]),`Bunyi tersebut adalah ${p[0]} UUD 1945.`)},
+()=>{const [w,l]=pick(WEW);return qo(`Lembaga negara yang berwenang ${w} adalah...`,l,some(LEMB,4,[l]),`Kewenangan ${w} dimiliki oleh ${l}.`)},
+()=>{const [b,s]=pick(SILA);return{q:`Perilaku "${b}" merupakan pengamalan Pancasila...`,o:SL.map((t,i)=>({t,sc:i===s-1?5:0})),fixed:1,exp:`Perilaku ini termasuk butir pengamalan ${SL[s-1].toLowerCase()}.`}},
+()=>{const [p,...o]=shuf(SEJ);return qo(`${p[0]} terjadi pada tanggal...`,p[1],o.slice(0,4).map(x=>x[1]),`${p[0]} terjadi pada ${p[1]}.`)}
+];
+const PKO=["P > Q","P < Q","P = Q","P = 2Q","Hubungan P dan Q tidak dapat ditentukan"];
+const pk=(q,i,exp)=>({q,o:PKO.map((t,k)=>({t,sc:k===i?5:0})),fixed:1,exp});
+const box=(x,l="Gambar")=>`<svg viewBox="0 0 80 80" role="img" aria-label="${l}"><rect x="2" y="2" width="76" height="76" rx="6" fill="none" stroke="currentColor" stroke-width="2"/>${x}</svg>`;
+const arw=(a,n)=>box(`<g transform="rotate(${a} 40 34)"><path d="M40 12 L52 30 H45 V54 H35 V30 H28 Z" fill="currentColor"/></g>${Array.from({length:n},(_,i)=>`<circle cx="${40-(n-1)*5+i*10}" cy="68" r="3" fill="currentColor"/>`).join("")}`,`Panah menghadap ${((a%360)+360)%360} derajat dengan ${n} titik`);
+const fF=(a,m)=>box(`<g transform="rotate(${a} 40 40)${m?" translate(80 0) scale(-1 1)":""}"><path d="M26 14 H56 V24 H36 V34 H50 V44 H36 V66 H26 Z" fill="currentColor"/></g>`,"Bentuk huruf F");
+const GEN=[
+()=>{const a=R(2,20),d=R(3,12),s=[0,1,2,3,4].map(i=>a+i*d),n=a+5*d;
+ return mk(`${s.join(", ")}, ...`,n,[n+d,n-1,n+2,n-d+1,n+d-2],`Deret bertambah ${d} setiap suku. ${s[4]} + ${d} = ${n}.`)},
+()=>{const a=R(1,10),d=R(1,4),k=R(1,3);let t=a,df=d,s=[a];for(let i=0;i<4;i++){t+=df;s.push(t);df+=k}const n=t+df;
+ return mk(`${s.join(", ")}, ...`,n,[n+k,n-k,t+df-k,n+1,n+2*k],`Selisih antarsuku bertambah ${k}: ${d}, ${d+k}, ${d+2*k}, ${d+3*k}, lalu ${df}. ${t} + ${df} = ${n}.`)},
+()=>{const a=R(1,9),p=R(2,5),b=R(20,40),q=R(2,4);const s=[a,b,a+p,b-q,a+2*p,b-2*q,a+3*p];const n=b-3*q;
+ return mk(`${s.join(", ")}, ...`,n,[a+4*p,n-q,n+q,b-2*q-1,n+1],`Dua deret berselang-seling. Suku genap: ${b}, ${b-q}, ${b-2*q}, turun ${q}. Berikutnya ${n}.`)},
+()=>{const a=R(1,5),r=pick([2,3]),s=[0,1,2,3,4].map(i=>a*r**i),n=a*r**5;
+ return mk(`${s.join(", ")}, ...`,n,[n+a*r,n-a*r,s[4]*(r+1),n/r*(r-1)*2,n+r],`Setiap suku dikali ${r}. ${s[4]} × ${r} = ${n}.`)},
+()=>{const H=R(8,40)*10000,p=pick([10,20,25,30,40]),q=pick([10,20]);const a=H*(1-p/100)*(1-q/100);
+ return mk(`Harga sebuah tas ${rp(H)}. Toko memberi diskon ${p}%, lalu diskon tambahan ${q}% dari harga setelah diskon pertama. Berapa harga akhirnya?`,a,[H*(1-(p+q)/100),H*(1-p/100),H*(1-q/100),a-H*.05],`${rp(H)} × ${100-p}% = ${rp(H*(1-p/100))}, lalu × ${100-q}% = ${rp(a)}. Diskon bertingkat tidak sama dengan diskon ${p+q}%.`,rp)},
+()=>{const [a,b]=pick([[6,3],[12,6],[10,15],[12,4],[20,30],[6,12],[18,9],[24,12],[15,10],[30,20]]);const n=a*b/(a+b);
+ return mk(`Pak Ahmad dapat mengecat ruangan dalam ${a} hari, sedangkan Pak Budi dalam ${b} hari. Jika bekerja bersama, ruangan selesai dalam ... hari.`,n,[(a+b)/2,Math.abs(a-b),n+1,n+2,n-1],`Laju gabungan 1/${a} + 1/${b} = ${a+b}/${a*b}. Waktunya ${a*b}/${a+b} = ${n} hari.`)},
+()=>{const v=pick([40,48,60,72,80]),t=R(1,3),m=pick([15,30,45]);const d=v*(t+m/60);
+ return mk(`Sebuah mobil melaju dengan kecepatan rata-rata ${v} km/jam selama ${t} jam ${m} menit. Jarak yang ditempuh adalah ... km.`,d,[v*t+m,v*(t+m/100),v*t,d+v/4,d-v/4],`${m} menit = ${m/60} jam. Jarak ${v} × ${num(t+m/60)} = ${num(d)} km.`)},
+()=>{const a=R(2,5),b=a+R(1,4),k=R(5,20)*10000,T=(a+b)*k,d=(b-a)*k;
+ return mk(`Perbandingan uang Rina dan Sari adalah ${a} : ${b}. Jumlah uang mereka ${rp(T)}. Selisih uang keduanya adalah...`,d,[a*k,b*k,d+k,d*2],`Satu bagian = ${rp(T)} ÷ ${a+b} = ${rp(k)}. Selisih ${b-a} bagian = ${rp(d)}.`,rp)},
+()=>{const avg=R(70,80),tgt=avg+R(2,4),n=4,x=tgt*(n+1)-avg*n;
+ return mk(`Rata-rata nilai 4 kali ujian Dewi adalah ${avg}. Agar rata-rata 5 ujian menjadi ${tgt}, nilai ujian kelima harus...`,x,[tgt,x-5,x+5,avg+tgt-70,x-2],`Total yang dibutuhkan ${tgt} × 5 = ${tgt*5}. Total saat ini ${avg} × 4 = ${avg*4}. Nilai kelima ${tgt*5} - ${avg*4} = ${x}.`)},
+// Perbandingan kuantitatif: opsi tetap, tidak diacak
+()=>{if(Math.random()<.4){const a=pick([12,15,25,40,60]),b=pick([20,30,48,75,80]);
+  return pk(`P = ${a}% dari ${b}\nQ = ${b}% dari ${a}`,2,`Keduanya sama dengan ${a}×${b}/100 = ${num(a*b/100)}.`)}
+ let a,b,c,d,P,Q;do{a=pick([10,20,25,30,40,50]);b=R(4,30)*10;c=pick([10,20,25,30,40,50]);d=R(4,30)*10;P=a*b/100;Q=c*d/100}while(P===2*Q||P===Q);
+ return pk(`P = ${a}% dari ${b}\nQ = ${c}% dari ${d}`,P>Q?0:1,`P = ${num(P)} dan Q = ${num(Q)}.`)},
+()=>{const r1=R(1,6),r2=r1+R(2,5),w=R(0,2),c=w===0?R(0,r1-1):w===1?R(r2+1,r2+5):R(r1+1,r2-1);
+ return pk(`x² − ${r1+r2}x + ${r1*r2} = 0\nP = x\nQ = ${c}`,[0,1,4][w],`Akar persamaan adalah x = ${r1} atau x = ${r2}. ${w===0?`Keduanya lebih besar dari ${c}, jadi P > Q.`:w===1?`Keduanya lebih kecil dari ${c}, jadi P < Q.`:`${c} berada di antara kedua akar, sehingga hubungannya tidak dapat ditentukan.`}`)},
+// Figural: serial rotasi
+()=>{const s=pick([45,90,135]),a0=pick([0,45,90]),n0=R(1,2),fr=i=>[(a0+i*s)%360,n0+i];
+ const [ca,cn]=fr(4),seen=new Set([ca+"-"+cn]),wr=[];
+ for(const [a,n] of shuf([[ca+45,cn],[ca,cn-1],[ca+90,cn],[ca,cn+1],[ca+180,cn],[ca-45,cn],[ca+s,cn+1]])){const k=((a%360)+360)%360+"-"+n;if(!seen.has(k)&&wr.length<4){seen.add(k);wr.push([a,n])}}
+ return{q:"Gambar manakah yang melanjutkan pola berikut?",fig:`<div class="figrow">${[0,1,2,3].map(i=>arw(...fr(i))).join("")}${box('<text x="40" y="52" text-anchor="middle" font-size="34" font-weight="700" fill="currentColor">?</text>',"Gambar yang dicari")}</div>`,
+  o:[{svg:arw(ca,cn),sc:5},...wr.map(([a,n])=>({svg:arw(a,n),sc:0}))],exp:`Panah berputar ${s}° searah jarum jam dan jumlah titik bertambah satu pada setiap gambar.`}},
+// Figural: ketidaksamaan (satu gambar cerminan)
+()=>{const an=shuf([0,45,90,135,180,225,270,315]);
+ return{q:"Gambar manakah yang berbeda dari yang lain?",o:[{svg:fF(an[4],1),sc:5},...an.slice(0,4).map(a=>({svg:fF(a,0),sc:0}))],
+  exp:"Empat gambar adalah bentuk yang sama yang diputar. Satu gambar merupakan cerminannya, sehingga tidak bisa didapat hanya dengan memutar."}},
+// TIU verbal
+()=>{const [p,...o]=shuf(SIN);return qo(`${p[0].toUpperCase()} = ...`,p[1],o.slice(0,4).map(x=>x[1]),`${p[0]} bermakna ${p[1]}.`)},
+()=>{const f=Math.random()<.5,P=shuf(ANT),[a,b]=f?P[0]:[P[0][1],P[0][0]];return qo(`Lawan kata ${a.toUpperCase()} adalah...`,b,P.slice(1,5).map(x=>x[f?1:0]),`${a} berlawanan makna dengan ${b}.`)},
+()=>{const [p,...o]=shuf(ANA);return qo(`${p[0].toUpperCase()} : ${p[1].toUpperCase()} = ${p[2].toUpperCase()} : ...`,p[3],o.slice(0,4).map(x=>x[3]),`Hubungan ${p[0].toLowerCase()} dengan ${p[1].toLowerCase()} sama dengan ${p[2].toLowerCase()} dengan ${p[3].toLowerCase()}.`)}
+];
+// Label topik untuk ulasan hasil
+const tg=(c,f)=>()=>{const r=f();r.c=c;return r};
+["Deret angka","Deret angka","Deret angka","Deret angka","Hitungan soal cerita","Hitungan soal cerita","Hitungan soal cerita","Hitungan soal cerita","Hitungan soal cerita","Perbandingan kuantitatif","Perbandingan kuantitatif","Figural","Figural","Verbal","Verbal","Verbal"].forEach((c,i)=>GEN[i]=tg(c,GEN[i]));
+["Bahasa Indonesia","Bahasa Indonesia","Bahasa Indonesia","Pasal UUD 1945","Lembaga negara","Pengamalan Pancasila","Sejarah"].forEach((c,i)=>TGEN[i]=tg(c,TGEN[i]));
+TWK.forEach(x=>x.c="Kasus dan konsep");TIUS.forEach((x,i)=>x.c=i<8?"Verbal":"Logika");
+const NM={TWK:"Tes Wawasan Kebangsaan",TIU:"Tes Intelegensia Umum",TKP:"Tes Karakteristik Pribadi"};
+const ADV={
+"Kasus dan konsep":"Baca soal sampai habis, lalu pilih jawaban yang paling sesuai aturan dan kepentingan bangsa, bukan yang paling aman untuk diri sendiri.",
+"Bahasa Indonesia":"Hafalkan kata baku yang sering keluar dan cek KBBI daring setiap kali ragu. Untuk kalimat efektif, cari kata yang mubazir seperti para dengan kata ulang.",
+"Pasal UUD 1945":"Mulai dari pasal yang paling sering keluar: Pasal 1, Pasal 27 sampai 34, dan Pasal 35 sampai 37. Kartu hafalan nomor pasal dan isinya cukup membantu.",
+"Lembaga negara":"Pisahkan dulu wewenang MK, MA, dan KY karena ketiganya paling sering tertukar.",
+"Pengamalan Pancasila":"Hubungkan tiap perilaku dengan kata kunci silanya: ketuhanan, kemanusiaan, persatuan, musyawarah, dan keadilan sosial.",
+"Sejarah":"Tulis garis waktu 1908 sampai 1959 di satu halaman dan ulangi beberapa kali sampai urutannya menempel.",
+"Verbal":"Tambah kosakata serapan dan istilah ilmiah. Untuk analogi, ucapkan dulu hubungan pasangan pertama dalam satu kalimat, baru cocokkan dengan pilihan.",
+"Logika":"Tulis premis dengan simbol singkat. Untuk soal urutan tinggi atau posisi, gambar saja di kertas buram.",
+"Deret angka":"Cek selisih antarsuku dulu, lalu selisih tingkat kedua, lalu kemungkinan ada dua deret yang berselang-seling.",
+"Hitungan soal cerita":"Kuasai rumus persen, perbandingan, kecepatan, dan kerja bersama, lalu latih hitung cepat tanpa kalkulator.",
+"Perbandingan kuantitatif":"Hitung P dan Q terpisah. Kalau ada variabel yang nilainya bisa lebih dari satu, curigai jawaban tidak dapat ditentukan.",
+"Figural":"Amati satu unsur dalam satu waktu: arah putaran, jumlah, lalu posisi. Untuk soal cerminan, bayangkan gambarnya dibalik seperti di depan kaca.",
+"Pelayanan publik":"Pilih sikap yang tetap melayani dengan ramah, cepat, dan sesuai prosedur. Hindari jawaban yang menolak atau melempar warga ke pihak lain.",
+"Jejaring kerja":"Utamakan jawaban yang membangun kerja sama dan komunikasi langsung, bukan yang menunggu atau menyerahkan semuanya ke atasan.",
+"Sosial budaya":"Cari jawaban yang menghargai perbedaan dan aktif menyesuaikan diri. Sikap biasa saja biasanya hanya dapat nilai tengah.",
+"Teknologi informasi":"Nilai tinggi ada pada sikap yang mau belajar teknologi baru sekaligus menjaga keamanan data.",
+"Profesionalisme":"Pilih sikap jujur, mengakui kesalahan, dan menolak pelanggaran meski yang meminta atasan sendiri.",
+"Antiradikalisme":"Jawaban terbaik biasanya menolak, memberi penjelasan, lalu melapor ke pihak berwenang."};
+function ulasan(){
+  $("ulasan").innerHTML=Object.keys(st.res).map(s=>{
+    const r=st.res[s],g={};
+    st.qs.forEach((q,j)=>{if(q.s!==s)return;const a=st.ans[j],v=g[q.c]||(g[q.c]={n:0,p:0,e:0});v.n++;v.p+=a>=0?q.o[a].sc:0;if(a<0)v.e++});
+    const rows=Object.entries(g).map(([c,v])=>({c,...v,pct:v.p/(v.n*5)})).sort((a,b)=>a.pct-b.pct);
+    const ok=r.sc>=PG[s],kosong=rows.reduce((t,x)=>t+x.e,0),weak=rows.filter(x=>x.pct<(s==="TKP"?.8:.7)).slice(0,3);
+    const need=s==="TKP"?`Batas lolos setara rata-rata 3,7 poin per soal. Rata-rata Anda ${num(r.raw/r.n)} poin.`:`Batas lolos setara ${Math.ceil(PG[s]/MAX[s]*100)}% jawaban benar. Anda benar ${Math.round(r.raw/r.mx*100)}%, yaitu ${r.raw/5} dari ${r.n} soal.`;
+    return `<article class="uc"><h3>${NM[s]}</h3>
+     <p class="uh ${ok?"okk":"bad"}">${ok?`✓ Lolos, ${r.sc-PG[s]} poin di atas batas.`:`✕ Masih kurang ${PG[s]-r.sc} poin dari batas lolos.`}</p><p>${need}</p>
+     <h4>Hasil per topik</h4>${rows.map(x=>`<div class="tp"><span>${x.c}</span><span class="tpv">${s==="TKP"?num(x.p/x.n)+" dari 5":x.p/5+" dari "+x.n+" benar"}</span><div class="mt"><i style="width:${x.pct*100}%"></i></div></div>`).join("")}
+     <h4>Yang perlu diperbaiki</h4>${weak.length?`<ul>${weak.map(x=>`<li><b>${x.c}.</b> ${ADV[x.c]||""}</li>`).join("")}</ul>`:`<p>Semua topik sudah kuat. Pertahankan dengan simulasi penuh secara rutin.</p>`}
+     ${kosong?`<p class="note">Ada ${kosong} soal yang dibiarkan kosong. Jawaban salah tidak mengurangi nilai, jadi lebih baik tetap menjawab daripada mengosongkan.</p>`:""}</article>`}).join("");
+}
+const gen=(G,n)=>{const g=shuf(G);return Array.from({length:n},(_,i)=>g[i%g.length]())};
+const kk=x=>(Array.isArray(x)?x[x.length===3?1:0]:"").slice(0,48);
+function sel(pool,n){
+  let S;try{S=new Set(JSON.parse(localStorage.getItem("skd-seen")||"[]"))}catch(e){S=new Set()}
+  if(pool.filter(x=>!S.has(kk(x))).length<n)pool.forEach(x=>S.delete(kk(x)));
+  const r=shuf(pool).sort((a,b)=>S.has(kk(a))-S.has(kk(b))).slice(0,n);
+  r.forEach(x=>S.add(kk(x)));try{localStorage.setItem("skd-seen",JSON.stringify([...S].slice(-500)))}catch(e){}
+  return r;
+}
+const mix=(s,pool,nS,G,nG)=>shuf([...sel(pool,nS),...(G?gen(G,nG):[])]).map(x=>Object.assign(ob(s,x),{c:x.c||(s==="TKP"?x[0]:"Lainnya")}));
+
+// ===== Konfigurasi =====
+const MAX={TWK:150,TIU:175,TKP:225},PG={TWK:65,TIU:80,TKP:166},COL={TWK:"var(--twk)",TIU:"var(--tiu)",TKP:"var(--tkp)"};
+const MODES={
+ sim:{name:"Simulasi SKD",min:100,build:()=>[...mix("TWK",TWK,16,TGEN,14),...mix("TIU",TIUS,8,GEN,27),...mix("TKP",TKP,45)]},
+ TWK:{name:"Latihan TWK",min:15,build:()=>mix("TWK",TWK,7,TGEN,8)},
+ TIU:{name:"Latihan TIU",min:20,build:()=>mix("TIU",TIUS,4,GEN,11)},
+ TKP:{name:"Latihan TKP",min:15,build:()=>mix("TKP",TKP,15)}
+};
+function ob(s,x){
+  if(!Array.isArray(x))return{s,q:x.q,fig:x.fig,o:x.fixed?x.o:shuf(x.o),exp:x.exp};
+  if(s==="TKP"){const o=shuf(x[2].map((t,i)=>({t,sc:5-i})));return{s,asp:x[0],q:x[1],o,exp:`Aspek ${x[0].toLowerCase()}. Nilai 5 biasanya jatuh pada sikap yang bergerak lebih dulu, tetap ikut aturan, dan mendahulukan kepentingan layanan.`}}
+  const o=shuf(x[1].map((t,i)=>({t,sc:i===x[2]?5:0})));return{s,q:x[0],o,exp:x[3]};
+}
+
+// ===== State dan elemen =====
+const $=id=>document.getElementById(id);
+let st=null,tick=null,filt="all";
+const L="ABCDE",put=(el,o)=>o.svg?el.innerHTML=o.svg:el.textContent=o.t;
+function show(id){for(const v of["home","exam","result"])$(v).classList.toggle("hide",v!==id);scrollTo(0,0)}
+
+function start(m){
+  const qs=MODES[m].build();
+  st={m,qs,pend:null,ans:Array(qs.length).fill(-1),flag:Array(qs.length).fill(false),cur:0,end:Date.now()+MODES[m].min*60000};
+  $("inop").textContent="SIM"+String(Date.now()).slice(-8);$("inama").textContent=nama().toUpperCase();$("ibatas").textContent=MODES[m].min+" menit";
+  show("exam");render();clearInterval(tick);tick=setInterval(timer,500);timer();
+}
+function timer(){
+  const left=Math.max(0,st.end-Date.now()),m=Math.floor(left/60000),s=Math.floor(left/1000)%60;
+  $("timer").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+  $("timer").parentNode.classList.toggle("low",left<300000);$("timer").previousElementSibling.textContent=left<300000?"Waktu hampir habis":"Sisa Waktu";
+  if(left<=0){clearInterval(tick);finish()}
+}
+function render(){
+  const q=st.qs[st.cur],i=st.cur,sel=st.pend!=null?st.pend:st.ans[i];
+  $("tag").textContent={TWK:"Tes Wawasan Kebangsaan",TIU:"Tes Intelegensia Umum",TKP:"Tes Karakteristik Pribadi"}[q.s]+(q.asp?" · "+q.asp:"");
+  $("qno").textContent=`Soal Nomor ${i+1}`;
+  $("qtext").textContent=q.q;$("qfig").innerHTML=q.fig||"";
+  $("opts").innerHTML=q.o.map((o,k)=>`<button class="cat-o${sel===k?" on":""}" role="radio" aria-checked="${sel===k}" data-k="${k}"><i></i><b>${L[k]}.</b><span></span></button>`).join("");
+  [...$("opts").children].forEach((b,k)=>put(b.querySelector("span"),q.o[k]));
+  const done=st.ans.filter(a=>a>=0).length,n=st.qs.length;
+  $("ijml").textContent=n;$("idj").textContent=done;$("ibl").textContent=n-done;$("finish").disabled=done<n;
+  $("gridwrap").innerHTML=st.qs.map((x,j)=>`<button data-j="${j}" class="${st.ans[j]>=0?"g":"r"}${j===i?" c":""}" aria-label="Soal ${j+1}, ${st.ans[j]>=0?"sudah":"belum"} dijawab">${j+1}</button>`).join("");
+}
+function answer(k){st.pend=k;render()}
+function move(save){if(save&&st.pend!=null)st.ans[st.cur]=st.pend;st.pend=null;st.cur=(st.cur+1)%st.qs.length;render();if(innerWidth<1100)$("tag").scrollIntoView({block:"start"})}
+function ask(early){
+  const e=st.ans.filter(a=>a<0).length;
+  $("dlgt").textContent=early?"Hentikan latihan?":"Selesai ujian?";
+  $("dlgp").textContent=early?`Masih ada ${e} soal yang kosong, dan semuanya dihitung 0. Nilai dan pembahasan tetap bisa Anda lihat.`:"Semua soal sudah terisi. Setelah ini, jawaban tidak bisa diubah lagi.";
+  $("dlg").classList.remove("hide");$("dyes").focus();
+}
+function finish(){
+  clearInterval(tick);$("dlg").classList.add("hide");
+  const res={};
+  for(const s of["TWK","TIU","TKP"]){
+    const qs=st.qs.map((q,j)=>[q,j]).filter(([q])=>q.s===s);if(!qs.length)continue;
+    const raw=qs.reduce((t,[q,j])=>t+(st.ans[j]>=0?q.o[st.ans[j]].sc:0),0),mx=qs.length*5;
+    res[s]={raw,mx,n:qs.length,sc:Math.round(raw/mx*MAX[s])};
+  }
+  st.res=res;
+  const keys=Object.keys(res),total=keys.reduce((t,s)=>t+res[s].sc,0),max=keys.reduce((t,s)=>t+MAX[s],0);
+  const lulus=keys.every(s=>res[s].sc>=PG[s]);
+  $("rmode").textContent=MODES[st.m].name;$("rtotal").textContent=total;$("rmax").textContent=`dari ${max}${keys.length===3?", passing grade total 311":""}`;
+  $("rverdict").textContent=lulus?"Lolos passing grade":"Belum lolos passing grade";$("rverdict").className="verdict "+(lulus?"pass":"fail");
+  $("rbars").innerHTML=keys.map(s=>{const r=res[s],ok=r.sc>=PG[s];return`<div class="bar"><div class="lab"><span>${s}</span><span>${r.sc} / ${MAX[s]}</span></div>
+   <div class="track"><div class="fill" style="width:0;background:${ok?"var(--ok)":COL[s]}" data-w="${r.sc/MAX[s]*100}"></div><div class="pg" style="left:${PG[s]/MAX[s]*100}%"></div></div>
+   <small>Batas lolos ${PG[s]} · ${ok?"✓ sudah aman":"✕ masih kurang "+(PG[s]-r.sc)+" poin"} · skor mentah ${r.raw}/${r.mx}${r.mx/5*5!==MAX[s]?" disetarakan ke skala "+MAX[s]:""}</small></div>`}).join("");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%")));
+  try{const h=JSON.parse(localStorage.getItem("skd-hist")||"[]");h.unshift({d:Date.now(),m:st.m,r:Object.fromEntries(keys.map(s=>[s,res[s].sc])),t:total,l:lulus});localStorage.setItem("skd-hist",JSON.stringify(h.slice(0,8)))}catch(e){}
+  ulasan();filt="all";setFilter();show("result");
+}
+function setFilter(){
+  document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("on",b.dataset.f===filt));
+  const items=st.qs.map((q,j)=>{
+    const a=st.ans[j],sc=a>=0?q.o[a].sc:0;
+    if(filt==="wrong"&&!(a>=0&&sc<5))return"";if(filt==="flag"&&!st.flag[j])return"";if(filt==="empty"&&a>=0)return"";
+    const best=Math.max(...q.o.map(o=>o.sc));
+    return`<div class="rv"><div class="h"><span class="pill" style="background:${({TWK:"#b8102a",TIU:"#2d6a5f",TKP:"#3a3a8c"})[q.s]}">${q.s}</span>Nomor ${j+1}<span style="margin-left:auto;font-weight:600;color:var(--mut)">${a<0?"Kosong · 0":"Skor "+sc}</span></div>
+     <div class="qtext" style="margin:8px 0 0" data-t="${j}"></div><div class="qfig" data-fg="${j}"></div>
+     <ul>${q.o.map((o,k)=>`<li class="${o.sc===best?"k":k===a?"x":""}"><b>${L[k]}</b><span data-o="${j}-${k}"></span>${o.sc===best?`<span class="tg">✓ ${q.s==="TKP"?"terbaik":"kunci"}</span>`:""}${q.s==="TKP"?`<span class="s">${o.sc} poin</span>`:""}${k===a?`<span class="s">jawaban Anda</span>`:""}</li>`).join("")}</ul>
+     <div class="ex" data-e="${j}"></div></div>`}).join("");
+  $("review").innerHTML=items||`<p class="note">Tidak ada soal di bagian ini.</p>`;
+  $("review").querySelectorAll("[data-t]").forEach(e=>e.textContent=st.qs[e.dataset.t].q);
+  $("review").querySelectorAll("[data-e]").forEach(e=>e.textContent=st.qs[e.dataset.e].exp);
+  $("review").querySelectorAll("[data-o]").forEach(e=>{const[j,k]=e.dataset.o.split("-");put(e,st.qs[j].o[k])});
+  $("review").querySelectorAll("[data-fg]").forEach(e=>e.innerHTML=st.qs[e.dataset.fg].fig||"");
+}
+function hist(){
+  const n=v=>Number.isFinite(+v)&&v!==null&&v!==""?Math.round(+v):"";
+  let h=[];try{h=JSON.parse(localStorage.getItem("skd-hist")||"[]")}catch(e){}
+  if(!h.length){$("hist").innerHTML=`<p class="note" style="margin-top:16px">Masih kosong. Nilai dari delapan latihan terakhir Anda akan tercatat di sini.</p>`;return}
+  $("hist").innerHTML=`<table class="stack" style="margin-top:12px"><thead><tr><th>Tanggal</th><th>Mode</th><th class="n">TWK</th><th class="n">TIU</th><th class="n">TKP</th><th class="n">Total</th></tr></thead><tbody>${h.map(x=>`<tr><td>${new Date(+x.d||0).toLocaleDateString("id-ID",{day:"numeric",month:"short"})}</td><td>${(MODES[x.m]||{}).name||""}</td><td class="n">${n(x.r&&x.r.TWK)}</td><td class="n">${n(x.r&&x.r.TIU)}</td><td class="n">${n(x.r&&x.r.TKP)}</td><td class="n"><b style="color:${x.l?"var(--okt)":"var(--redt)"}">${n(x.t)}</b></td></tr>`).join("")}</tbody></table>`;
+}
+
+// ===== Event =====
+$("cells").innerHTML=Array.from({length:110},(_,i)=>`<i class="${i<30?"":i<65?"b":"c"}" style="animation-delay:${i*8}ms"></i>`).join("");
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>start(b.dataset.mode)));
+$("opts").addEventListener("click",e=>{const b=e.target.closest(".cat-o");if(b)answer(+b.dataset.k)});
+$("gridwrap").addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(b){st.pend=null;st.cur=+b.dataset.j;render()}});
+$("next").onclick=()=>move(1);$("skip").onclick=()=>move(0);
+$("finish").onclick=()=>ask(0);$("quit").onclick=()=>ask(1);$("dno").onclick=()=>$("dlg").classList.add("hide");$("dyes").onclick=finish;
+$("again").onclick=()=>start(st.m);$("tohome").onclick=()=>{hist();show("home")};
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filt=b.dataset.f;setFilter()}});
+document.addEventListener("keydown",e=>{
+  if($("exam").classList.contains("hide")||!$("dlg").classList.contains("hide")||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==="INPUT")return;
+  const k=e.key.toUpperCase(),idx=L.indexOf(k);
+  if(k.length===1&&idx>=0&&idx<st.qs[st.cur].o.length){answer(idx);e.preventDefault()}
+  else if(e.key==="Enter"){move(1);e.preventDefault()}else if(e.key==="ArrowRight")move(0);
+});
+const nama=()=>{try{return localStorage.getItem("skd-nama")||"Peserta Latihan"}catch(e){return "Peserta Latihan"}};
+try{$("nama").value=localStorage.getItem("skd-nama")||""}catch(e){}
+$("nama").addEventListener("input",e=>{try{localStorage.setItem("skd-nama",e.target.value.trim())}catch(x){}});
+function setZ(z){if(!["1","1.15","1.3"].includes(String(z)))z="1";document.body.style.zoom=z;document.querySelectorAll("[data-z]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.z==z)));try{localStorage.setItem("skd-zoom",z)}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(b)setZ(b.dataset.z)});
+{let z="1";try{z=localStorage.getItem("skd-zoom")||"1"}catch(e){}setZ(z)}
+hist();
+}
+</script>
+</body>
+</html>
