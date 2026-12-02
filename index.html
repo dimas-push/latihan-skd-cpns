@@ -153,6 +153,32 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b3d
 .mt{grid-column:1/-1;height:10px;border-radius:5px;background:var(--bg2);border:1px solid var(--line);overflow:hidden}.mt i{display:block;height:100%;background:var(--ink)}
 .uc ul{padding-left:1.2em;margin:0}.uc li{margin:8px 0}
 @media(max-width:600px){.two table{font-size:15px}.two th,.two td{padding:8px 4px}.two td.n{white-space:normal}}
+/* mode ringkas pengerjaan soal */
+.cat-mini{display:none}
+.cat-h{padding:6px max(2vw,12px)}.cat-brand b{font-size:20px;padding:2px 8px}.cat-brand span{font-size:15px}
+.cat-body{gap:12px;padding:12px max(2vw,12px)}@media(min-width:1101px){.cat-body{grid-template-columns:220px minmax(0,1fr) 270px}}.cat-sub{scroll-margin-top:64px}.cat-grid button{font-size:13px}
+.cat-info{padding:10px 12px}.cat-info td{padding:3px 2px}.cat-time{margin:8px 0;padding:6px}.cat-time b{font-size:26px}
+.cat-hint{font-size:14px;margin-top:6px}
+.cat-q{padding:14px 18px}.cat-no{font-size:18px;margin-top:8px;padding-bottom:6px}
+.cat .qtext{font-size:19px;line-height:1.55;margin:10px 0 12px}.qfig{margin:0 0 10px}
+.cat-opts{gap:6px}.cat-o{padding:9px 12px;gap:10px;line-height:1.45}.cat-o i{width:20px;height:20px;margin-top:3px}
+.cat-act{margin-top:12px;padding-top:12px}.cat-btn{padding:10px 22px;min-height:48px}
+.cat-nav{padding:10px}.cat-grid{gap:3px}.cat-grid button{min-height:36px}
+.cat-f{padding-bottom:12px}
+@media(max-width:700px){
+ .cat-h{flex-wrap:nowrap;gap:8px}.cat-brand span,.cat-h .zm{display:none}
+ .cat-mini{display:flex;align-items:center;gap:10px;margin-left:auto;font-weight:700}
+ .cat-mini span{font-size:15px;opacity:.9}.cat-mini b{font:700 20px Archivo,sans-serif;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.15);padding:2px 8px;border-radius:4px}.cat-mini b.low{background:#b42318}
+ .cat-quit{padding:4px 10px;min-height:40px;font-size:15px}
+ .cat-h{position:sticky;top:0;z-index:6}
+ .cat-time{display:none}
+ .cat-body{padding:8px;gap:8px}.cat-q{padding:12px}
+ .cat .qtext{font-size:18px}.cat-o{font-size:17px;padding:8px 10px}
+ .cat-act{position:sticky;bottom:0;background:#fff;margin:10px -12px -12px;padding:8px 12px;border-top:1px solid var(--cl);z-index:4;flex-wrap:nowrap}
+ .cat-btn{flex:1 1 0;padding:10px 8px;font-size:17px}
+ .cat-info table{font-size:15px}.cat-hint{display:none}.cat-f{padding-bottom:16px}
+ .cat-grid{grid-template-columns:repeat(8,minmax(0,1fr))}.cat-grid button{min-height:42px}
+}
 @media(prefers-contrast:more){:root{--mut:light-dark(#2f2a2b,#e4dede);--line:light-dark(#7d7576,#9a9293)}.cat{--cl:#6b7486;--cm:#2f3644}}
 </style>
 </head>
@@ -207,7 +233,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b3d
 </main>
 
 <main id="exam" class="hide cat">
-  <header class="cat-h"><div class="cat-brand"><b>CAT</b><span>Computer Assisted Test<br><small>Simulasi Seleksi Kompetensi Dasar</small></span></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="zm" role="group" aria-label="Ukuran teks"><span>Ukuran teks</span><button data-z="1" aria-label="Teks normal">A</button><button data-z="1.15" aria-label="Teks besar" style="font-size:19px">A</button><button data-z="1.3" aria-label="Teks sangat besar" style="font-size:23px">A</button></div><button class="cat-quit" id="quit">Hentikan latihan</button></div></header>
+  <header class="cat-h"><div class="cat-brand"><b>CAT</b><span>Computer Assisted Test<br><small>Simulasi Seleksi Kompetensi Dasar</small></span></div><div class="cat-mini" aria-hidden="true"><span id="mprog"></span><b id="mtime"></b></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div class="zm" role="group" aria-label="Ukuran teks"><span>Ukuran teks</span><button data-z="1" aria-label="Teks normal">A</button><button data-z="1.15" aria-label="Teks besar" style="font-size:19px">A</button><button data-z="1.3" aria-label="Teks sangat besar" style="font-size:23px">A</button></div><button class="cat-quit" id="quit">Hentikan latihan</button></div></header>
   <div class="cat-body">
     <aside class="cat-info">
       <table><tbody>
@@ -597,13 +623,13 @@ function start(m){
 function timer(){
   const left=Math.max(0,st.end-Date.now()),m=Math.floor(left/60000),s=Math.floor(left/1000)%60;
   $("timer").textContent=`${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
-  $("timer").parentNode.classList.toggle("low",left<300000);$("timer").previousElementSibling.textContent=left<300000?"Waktu hampir habis":"Sisa Waktu";
+  $("timer").parentNode.classList.toggle("low",left<300000);$("timer").previousElementSibling.textContent=left<300000?"Waktu hampir habis":"Sisa Waktu";$("mtime").textContent=$("timer").textContent;$("mtime").classList.toggle("low",left<300000);
   if(left<=0){clearInterval(tick);finish()}
 }
 function render(){
   const q=st.qs[st.cur],i=st.cur,sel=st.pend!=null?st.pend:st.ans[i];
   $("tag").textContent={TWK:"Tes Wawasan Kebangsaan",TIU:"Tes Intelegensia Umum",TKP:"Tes Karakteristik Pribadi"}[q.s]+(q.asp?" · "+q.asp:"");
-  $("qno").textContent=`Soal Nomor ${i+1}`;
+  $("qno").textContent=`Soal Nomor ${i+1}`;$("mprog").textContent=`${i+1}/${st.qs.length}`;
   $("qtext").textContent=q.q;$("qfig").innerHTML=q.fig||"";
   $("opts").innerHTML=q.o.map((o,k)=>`<button class="cat-o${sel===k?" on":""}" role="radio" aria-checked="${sel===k}" data-k="${k}"><i></i><b>${L[k]}.</b><span></span></button>`).join("");
   [...$("opts").children].forEach((b,k)=>put(b.querySelector("span"),q.o[k]));
