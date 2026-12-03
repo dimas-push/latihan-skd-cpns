@@ -179,6 +179,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b3d
  .cat-info table{font-size:15px}.cat-hint{display:none}.cat-f{padding-bottom:16px}
  .cat-grid{grid-template-columns:repeat(8,minmax(0,1fr))}.cat-grid button{min-height:42px}
 }
+.rs{margin:16px max(5vw,16px) 0;padding:14px 18px;border:2px solid #b8860b;background:light-dark(#fff7e0,#2a2310);border-radius:10px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}.rs p{margin:0;max-width:60ch}
 @media(prefers-contrast:more){:root{--mut:light-dark(#2f2a2b,#e4dede);--line:light-dark(#7d7576,#9a9293)}.cat{--cl:#6b7486;--cm:#2f3644}}
 </style>
 </head>
@@ -186,6 +187,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #0b3d
 
 <main id="home">
   <div class="topbar"><span>Latihan SKD CPNS</span><div class="zm" role="group" aria-label="Ukuran teks"><span>Ukuran teks</span><button data-z="1" aria-label="Teks normal">A</button><button data-z="1.15" aria-label="Teks besar" style="font-size:19px">A</button><button data-z="1.3" aria-label="Teks sangat besar" style="font-size:23px">A</button></div></div>
+  <div id="resume" class="wrap" aria-live="polite"></div>
   <section class="hero band"><div class="wrap">
     <div>
       <h1>Latihan SKD CPNS dengan layar ala CAT</h1>
@@ -617,8 +619,25 @@ function show(id){for(const v of["home","exam","result"])$(v).classList.toggle("
 function start(m){
   const qs=MODES[m].build();
   st={m,qs,pend:null,ans:Array(qs.length).fill(-1),flag:Array(qs.length).fill(false),cur:0,end:Date.now()+MODES[m].min*60000};
-  $("inop").textContent="SIM"+String(Date.now()).slice(-8);$("inama").textContent=nama().toUpperCase();$("ibatas").textContent=MODES[m].min+" menit";
-  show("exam");render();clearInterval(tick);tick=setInterval(timer,500);timer();
+  st.nop="SIM"+String(Date.now()).slice(-8);
+  try{history.pushState(null,"","#ujian")}catch(e){}
+  run();
+}
+// Sesi ujian disimpan agar tidak hilang saat Back, refresh, atau tab tertutup
+const SK="skd-sesi";
+function saveS(){try{if(st&&!st.res)localStorage.setItem(SK,JSON.stringify({m:st.m,qs:st.qs,ans:st.ans,flag:st.flag,cur:st.cur,end:st.end,nop:st.nop}))}catch(e){}}
+function clearS(){try{localStorage.removeItem(SK)}catch(e){}}
+function loadS(){try{const d=JSON.parse(localStorage.getItem(SK));return d&&Array.isArray(d.qs)&&Array.isArray(d.ans)&&MODES[d.m]?d:null}catch(e){return null}}
+function run(){
+  $("inop").textContent=st.nop;$("inama").textContent=nama().toUpperCase();$("ibatas").textContent=MODES[st.m].min+" menit";
+  show("exam");render();saveS();clearInterval(tick);tick=setInterval(timer,500);timer();
+}
+function resume(){const d=loadS();if(!d)return;st={...d,pend:null};try{if(location.hash!=="#ujian")history.pushState(null,"","#ujian")}catch(e){}run()}
+function banner(){
+  const d=loadS(),el=$("resume");if(!d){el.innerHTML="";return}
+  const left=d.end-Date.now(),done=d.ans.filter(a=>a>=0).length,mm=Math.max(0,Math.floor(left/60000));
+  el.innerHTML=`<div class="rs"><p><b>${left>0?"Ada ujian yang belum selesai.":"Waktu ujian Anda sudah habis."}</b> ${MODES[d.m].name}, ${done} dari ${d.qs.length} soal terjawab${left>0?`, sisa waktu sekitar ${mm} menit`:""}.</p><div class="nav" style="margin:0"><button class="btn" id="rsgo">${left>0?"Lanjutkan ujian":"Lihat hasil"}</button><button class="ghost" id="rsno">Buang</button></div></div>`;
+  $("rsgo").onclick=resume;$("rsno").onclick=()=>{clearS();banner()};
 }
 function timer(){
   const left=Math.max(0,st.end-Date.now()),m=Math.floor(left/60000),s=Math.floor(left/1000)%60;
@@ -638,7 +657,7 @@ function render(){
   $("gridwrap").innerHTML=st.qs.map((x,j)=>`<button data-j="${j}" class="${st.ans[j]>=0?"g":"r"}${j===i?" c":""}" aria-label="Soal ${j+1}, ${st.ans[j]>=0?"sudah":"belum"} dijawab">${j+1}</button>`).join("");
 }
 function answer(k){st.pend=k;render()}
-function move(save){if(save&&st.pend!=null)st.ans[st.cur]=st.pend;st.pend=null;st.cur=(st.cur+1)%st.qs.length;render();if(innerWidth<1100)$("tag").scrollIntoView({block:"start"})}
+function move(save){if(save&&st.pend!=null)st.ans[st.cur]=st.pend;st.pend=null;st.cur=(st.cur+1)%st.qs.length;render();saveS();if(innerWidth<1100)$("tag").scrollIntoView({block:"start"})}
 function ask(early){
   const e=st.ans.filter(a=>a<0).length;
   $("dlgt").textContent=early?"Hentikan latihan?":"Selesai ujian?";
@@ -646,7 +665,7 @@ function ask(early){
   $("dlg").classList.remove("hide");$("dyes").focus();
 }
 function finish(){
-  clearInterval(tick);$("dlg").classList.add("hide");
+  clearInterval(tick);clearS();try{history.replaceState(null,"","#hasil")}catch(e){}$("dlg").classList.add("hide");
   const res={};
   for(const s of["TWK","TIU","TKP"]){
     const qs=st.qs.map((q,j)=>[q,j]).filter(([q])=>q.s===s);if(!qs.length)continue;
@@ -692,10 +711,10 @@ function hist(){
 $("cells").innerHTML=Array.from({length:110},(_,i)=>`<i class="${i<30?"":i<65?"b":"c"}" style="animation-delay:${i*8}ms"></i>`).join("");
 document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>start(b.dataset.mode)));
 $("opts").addEventListener("click",e=>{const b=e.target.closest(".cat-o");if(b)answer(+b.dataset.k)});
-$("gridwrap").addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(b){st.pend=null;st.cur=+b.dataset.j;render()}});
+$("gridwrap").addEventListener("click",e=>{const b=e.target.closest("[data-j]");if(b){st.pend=null;st.cur=+b.dataset.j;render();saveS()}});
 $("next").onclick=()=>move(1);$("skip").onclick=()=>move(0);
 $("finish").onclick=()=>ask(0);$("quit").onclick=()=>ask(1);$("dno").onclick=()=>$("dlg").classList.add("hide");$("dyes").onclick=finish;
-$("again").onclick=()=>start(st.m);$("tohome").onclick=()=>{hist();show("home")};
+$("again").onclick=()=>start(st.m);$("tohome").onclick=()=>{try{history.replaceState(null,"",location.pathname)}catch(e){}hist();banner();show("home")};
 $("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){filt=b.dataset.f;setFilter()}});
 document.addEventListener("keydown",e=>{
   if($("exam").classList.contains("hide")||!$("dlg").classList.contains("hide")||e.ctrlKey||e.metaKey||e.altKey||e.target.tagName==="INPUT")return;
@@ -709,7 +728,13 @@ $("nama").addEventListener("input",e=>{try{localStorage.setItem("skd-nama",e.tar
 function setZ(z){if(!["1","1.15","1.3"].includes(String(z)))z="1";document.body.style.zoom=z;document.querySelectorAll("[data-z]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.z==z)));try{localStorage.setItem("skd-zoom",z)}catch(e){}}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(b)setZ(b.dataset.z)});
 {let z="1";try{z=localStorage.getItem("skd-zoom")||"1"}catch(e){}setZ(z)}
-hist();
+addEventListener("popstate",()=>{
+  if(st&&!st.res&&!$("exam").classList.contains("hide")){try{history.pushState(null,"","#ujian")}catch(e){}ask(1);return}
+  if(location.hash!=="#hasil"){hist();banner();show("home")}
+});
+addEventListener("beforeunload",e=>{if(st&&!st.res&&!$("exam").classList.contains("hide")){saveS();e.preventDefault();e.returnValue=""}});
+hist();banner();
+if(location.hash==="#ujian"&&loadS())resume();else if(location.hash){try{history.replaceState(null,"",location.pathname)}catch(e){}}
 }
 </script>
 <script data-goatcounter="https://latihanskd.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
