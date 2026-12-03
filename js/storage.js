@@ -22,8 +22,33 @@ export const history = {
   add: (entry) => writeJson(KEYS.history, [entry, ...history.list()].slice(0, MAX_HISTORY)),
 };
 
+// Format sesi versi satu file (kunci lama "skd-sesi") diterjemahkan sekali ke format baru
+const LEGACY_SESSION_KEY = 'skd-sesi';
+function migrateLegacySession() {
+  const old = readJson(LEGACY_SESSION_KEY, null);
+  if (!old) return;
+  remove(LEGACY_SESSION_KEY);
+  if (!Array.isArray(old.qs) || !Array.isArray(old.ans)) return;
+  writeJson(KEYS.session, {
+    mode: old.m,
+    questions: old.qs.map((q) => ({
+      subtest: q.s,
+      topic: q.c || q.asp || 'Lainnya',
+      text: q.q,
+      figure: q.fig || '',
+      explanation: q.exp,
+      options: q.o.map((o) => (o.svg ? { svg: o.svg, score: o.sc } : { text: o.t, score: o.sc })),
+    })),
+    answers: old.ans,
+    current: old.cur || 0,
+    endsAt: old.end,
+    participantNo: old.nop || 'SIM' + String(Date.now()).slice(-8),
+  });
+}
+
 export const session = {
   load() {
+    migrateLegacySession();
     const s = readJson(KEYS.session, null);
     const valid = s && Array.isArray(s.questions) && Array.isArray(s.answers) && s.questions.length === s.answers.length;
     return valid ? s : null;
